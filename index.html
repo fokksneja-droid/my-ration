@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8064a9">
+<title>Мой рацион</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1fa;color:#30283c;font:16px system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:20px}
+h1{font-size:30px;margin-bottom:4px}
+h2{font-size:19px;margin-top:0}
+small{color:#796e88}
+section{background:white;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 20px #33224408}
+input,select,button{width:100%;font:inherit;padding:12px;margin:5px 0;border:1px solid #ddd4e7;border-radius:12px}
+button{background:#8064a9;color:white;border:0;cursor:pointer}
+.secondary{background:#eee6f6;color:#594375}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+progress{width:100%;accent-color:#9679bc;height:12px}
+.big{font-size:32px;font-weight:bold}
+label{display:block;font-size:14px}
+article{border-top:1px solid #eee;padding:12px 0}
+article button{width:auto;padding:7px 12px}
+canvas{width:100%;height:160px}
+summary{cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>Мой рацион 🌿</h1>
+<small>Забота о себе каждый день</small>
+
+<section>
+<label>Дата
+<input type="date" id="date">
+</label>
+<small>Съедено за день</small>
+<div class="big" id="calories">0 ккал</div>
+<progress id="progress" max="1800" value="0"></progress>
+<p id="remaining"></p>
+<div class="macros" id="macros"></div>
+</section>
+
+<section>
+<h2>Добавить блюдо</h2>
+<form id="foodForm">
+<input id="food" placeholder="Название блюда" required>
+<select id="meal">
+<option>Завтрак</option>
+<option>Обед</option>
+<option>Ужин</option>
+<option>Перекус</option>
+</select>
+<label>Вес порции, г
+<input id="grams" type="number" min="1" step="any" value="100" required>
+</label>
+<p><small>Пищевая ценность на 100 г</small></p>
+<div class="grid">
+<label>Калории
+<input id="kcal" type="number" min="0" step="any" required>
+</label>
+<label>Белки
+<input id="protein" type="number" min="0" step="any" value="0">
+</label>
+<label>Жиры
+<input id="fat" type="number" min="0" step="any" value="0">
+</label>
+<label>Углеводы
+<input id="carbs" type="number" min="0" step="any" value="0">
+</label>
+</div>
+<button type="submit">Добавить в дневник</button>
+</form>
+<button class="secondary" onclick="photoHelp()">📷 Оценить блюдо по фото</button>
+</section>
+
+<section>
+<h2>Дневник питания</h2>
+<div id="entries"></div>
+</section>
+
+<section>
+<h2>Мой вес</h2>
+<form id="weightForm">
+<input id="weight" type="number" min="20" max="400" step="0.1" placeholder="Текущий вес, кг" required>
+<button>Записать вес</button>
+</form>
+<canvas id="chart" width="480" height="160"></canvas>
+<div id="weightHistory"></div>
+</section>
+
+<section>
+<h2>История питания</h2>
+<div id="history"></div>
+</section>
+
+<section>
+<details>
+<summary>⚙️ Настройки и резервная копия</summary>
+<form id="settings">
+<label>Калории
+<input id="target0" type="number" min="1" required>
+</label>
+<label>Белки, г
+<input id="target1" type="number" min="1" required>
+</label>
+<label>Жиры, г
+<input id="target2" type="number" min="1" required>
+</label>
+<label>Углеводы, г
+<input id="target3" type="number" min="1" required>
+</label>
+<button>Сохранить настройки</button>
+</form>
+<button class="secondary" onclick="backup()">Скачать резервную копию</button>
+<label>Восстановить данные
+<input type="file" id="restore" accept=".json">
+</label>
+</details>
+</section>
+<small id="notice">Данные сохраняются в браузере этого устройства.</small>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const today = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const round = n => Math.round(n*10)/10;
+
+let data = {
+ foods: [],
+ weights: {},
+ targets: [1800,110,60,205]
+};
+
+try {
+ const saved = localStorage.getItem("myRation");
+ if(saved) data = JSON.parse(saved);
+} catch(e) {
+ $("notice").textContent="Не удалось загрузить сохранённые данные.";
+}
+
+$("date").value=today();
+
+function save(){
+ try {
+  localStorage.setItem("myRation",JSON.stringify(data));
+ } catch(e){
+  $("notice").textContent="Хранилище недоступно. Сделай резервную копию.";
+ }
+ render();
+}
+
+function element(tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ return el;
+}
+
+function totals(rows){
+ return rows.reduce(
+ (a,r)=>a.map((v,i)=>v+r.values[i]),
+ [0,0,0,0]
+ );
+}
+
+function render(){
+ const day=$("date").value;
+ const rows=data.foods.filter(r=>r.date===day);
+ const sums=totals(rows);
+ $("calories").textContent=round(sums[0])+" ккал";
+ $("progress").max=data.targets[0];
+ $("progress").value=sums[0];
+
+ const left=data.targets[0]-sums[0];
+ $("remaining").textContent=left>=0
+ ? "До ориентира: "+round(left)+" ккал"
+ : "Выше ориентира на "+round(-left)+" ккал";
+
+ $("macros").replaceChildren();
+
+ ["Белки","Жиры","Углеводы"].forEach((name,i)=>{
+  const box=document.createElement("div");
+  box.append(element("small",name));
+  box.append(element("p",round(sums[i+1])+" / "+data.targets[i+1]+" г"));
+  const bar=document.createElement("progress");
+  bar.max=data.targets[i+1];
+  bar.value=sums[i+1];
+  box.append(bar);
+  $("macros").append(box);
+ });
+
+ $("entries").replaceChildren();
+ if(!rows.length){
+  $("entries").append(element("small","Пока нет записей."));
+ }
+
+ rows.forEach(r=>{
+  const a=document.createElement("article");
+  a.append(element("strong",r.name));
+  a.append(element("p",r.meal+" · "+r.grams+" г · "+round(r.values[0])+" ккал"));
+  a.append(element("small","Б: "+round(r.values[1])+" · Ж: "+round(r.values[2])+" · У: "+round(r.values[3])));
+  const del=element("button","Удалить");
+  del.className="secondary";
+  del.onclick=()=>{
+   data.foods=data.foods.filter(x=>x!==r);
+   save();
+  };
+  a.append(document.createElement("br"),del);
+  $("entries").append(a);
+ });
+
+ $("history").replaceChildren();
+ const dates=[...new Set(data.foods.map(r=>r.date))].sort().reverse();
+ dates.forEach(d=>{
+  const v=totals(data.foods.filter(r=>r.date===d));
+  const b=element("button",d+" · "+round(v[0])+" ккал");
+  b.className="secondary";
+  b.onclick=()=>{
+   $("date").value=d;
+   render();
+   window.scrollTo(0,0);
+  };
+  $("history").append(b);
+ });
+
+ data.targets.forEach((v,i)=>{
+  $("target"+i).value=v;
+ });
+ drawWeight();
+}
+
+$("date").onchange=render;
+
+$("foodForm").onsubmit=e=>{
+ e.preventDefault();
+ const grams=Number($("grams").value);
+ const values=["kcal","protein","fat","carbs"].map(
+ id=>Number($(id).value)*grams/100
+ );
+ if(!(grams>0)||values.some(v=>!Number.isFinite(v)||v<0))return;
+ data.foods.push({
+  date:$("date").value,
+  name:$("food").value.trim(),
+  meal:$("meal").value,
+  grams,
+  values
+ });
+ e.target.reset();
+ save();
+};
+
+$("weightForm").onsubmit=e=>{
+ e.preventDefault();
+ data.weights[$("date").value]=Number($("weight").value);
+ save();
+};
+
+function drawWeight(){
+ const rows=Object.entries(data.weights).sort();
+ $("weightHistory").replaceChildren();
+ rows.slice().reverse().forEach(([d,w])=>{
+  $("weightHistory").append(element("p",d+" · "+w+" кг"));
+ });
+
+ const ctx=$("chart").getContext("2d");
+ ctx.clearRect(0,0,480,160);
+ if(!rows.length){
+  ctx.fillStyle="#796e88";
+  ctx.font="16px sans-serif";
+  ctx.fillText("Добавь первую запись веса",20,80);
+  return;
+ }
+
+ const lo=Math.min(...rows.map(r=>r[1]))-1;
+ const hi=Math.max(...rows.map(r=>r[1]))+1;
+ const points=rows.map((r,i)=>[
+  25+i*430/Math.max(1,rows.length-1),
+  140-(r[1]-lo)/(hi-lo)*120
+ ]);
+
+ ctx.strokeStyle="#8064a9";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ points.forEach(([x,y],i)=>{
+  if(i)ctx.lineTo(x,y);
+  else ctx.moveTo(x,y);
+ });
+ ctx.stroke();
+
+ points.forEach(([x,y],i)=>{
+  ctx.beginPath();
+  ctx.fillStyle="#8064a9";
+  ctx.arc(x,y,4,0,Math.PI*2);
+  ctx.fill();
+  ctx.font="12px sans-serif";
+  ctx.fillText(rows[i][1],x-12,y-10);
+ });
+}
+
+$("settings").onsubmit=e=>{
+ e.preventDefault();
+ data.targets=[0,1,2,3].map(i=>Number($("target"+i).value));
+ save();
+};
+
+function photoHelp(){
+ alert("Автоматический ИИ пока не подключён. Отправь фотографию блюда в ChatGPT, попроси оценить вес и КБЖУ на 100 г, затем внеси результат в дневник.");
+}
+
+function backup(){
+ const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="my-ration-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+$("restore").onchange=async e=>{
+ try{
+  const file=e.target.files[0];
+  if(!file)return;
+  const x=JSON.parse(await file.text());
+  if(!Array.isArray(x.foods)||
+     !x.weights||
+     !Array.isArray(x.targets)||
+     x.targets.length!==4||
+     !x.targets.every(v=>Number.isFinite(v)&&v>0)||
+     !x.foods.every(r=>typeof r.name==="string"&&
+      typeof r.date==="string"&&
+      Array.isArray(r.values)&&r.values.length===4&&
+      r.values.every(v=>Number.isFinite(v)&&v>=0))||
+     !Object.values(x.weights).every(v=>Number.isFinite(v)&&v>0)){
+   throw new Error();
+  }
+  if(confirm("Заменить текущие данные резервной копией?")){
+   data=x;
+   save();
+  }
+ }catch(e){
+  alert("Не удалось восстановить данные.");
+ }
+};
+
+render();
+</script>
+</body>
+</html>

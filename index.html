@@ -1,523 +1,294 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#8064a9">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Мой рацион</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f1fa;color:#30283c;font:16px system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:20px}
-h1{font-size:30px;margin-bottom:4px}
-h2{font-size:19px;margin-top:0}
-small{color:#796e88}
-section{background:white;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 20px #33224408}
-input,select,button{width:100%;font:inherit;padding:12px;margin:5px 0;border:1px solid #ddd4e7;border-radius:12px}
-button{background:#8064a9;color:white;border:0;cursor:pointer}
-.secondary{background:#eee6f6;color:#594375}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-progress{width:100%;accent-color:#9679bc;height:12px}
-.big{font-size:32px;font-weight:bold}
-label{display:block;font-size:14px}
-article{border-top:1px solid #eee;padding:12px 0}
-article button{width:auto;padding:7px 12px}
-canvas{width:100%;height:160px}
-summary{cursor:pointer;font-weight:bold}
+:root{--bg:#f7f3fa;--card:#fff;--ink:#332a41;--muted:#796f87;--purple:#7757a3;--soft:#efe5fb;--line:#e9e1ef;--green:#638b7b;--peach:#f1d8ce;--shadow:0 6px 24px #49326a0a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}button,input,select{font:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:11px 15px;background:var(--purple);color:white;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}button.secondary{color:#62458c;background:var(--soft)}button.ghost{color:var(--purple);background:transparent}button.danger{color:#91495f;background:#fbedf0}button.small{font-size:13px;padding:7px 10px;min-height:36px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aa90cd;outline-offset:2px}input,select{width:100%;border:1px solid #e1d8ea;background:white;color:var(--ink);border-radius:12px;padding:11px 12px;min-height:45px}input[type=checkbox]{width:19px;min-height:19px;accent-color:var(--purple)}label{display:block;color:var(--muted);font-size:13px;font-weight:600}label input,label select{display:block;margin-top:5px}a{color:var(--purple)}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-.7px;line-height:1.15}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px}.muted,small{color:var(--muted)}small{font-size:12px}.wrap{max-width:680px;margin:auto;padding:20px 16px 114px}.top{display:flex;align-items:center;justify-content:space-between;margin:9px 0 20px;gap:12px}.top small{display:block;margin-bottom:4px}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:35px;height:35px;background:#e6d9f4;border-radius:13px;display:grid;place-items:center;font-size:23px}.card{background:var(--card);border:1px solid #eee8f2;border-radius:22px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.full{width:100%}.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;background:var(--soft);font-size:12px;color:#61478c;font-weight:650}.sub{color:var(--muted);font-size:13px}.sp{margin-top:12px}.divider{height:1px;background:var(--line);margin:14px 0}.datebar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}.datebar button{font-size:24px;padding:0}.datetext{text-align:center}.datetext strong{font-size:17px}.datetext input{margin-top:6px;min-height:39px;font-size:14px;text-align:center;padding:6px}.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}.daychip{display:flex;flex-direction:column;align-items:center;color:var(--muted);background:#faf7fd;min-height:57px;padding:6px 0;font-size:11px;border:1px solid transparent;gap:1px}.daychip b{font-size:15px;color:var(--ink)}.daychip.active{background:var(--purple);color:white}.daychip.active b{color:white}.daychip i{width:5px;height:5px;background:#b8a1d3;border-radius:50%;visibility:hidden}.daychip.recorded i{visibility:visible}.daychip.active i{background:white}.hero{background:linear-gradient(135deg,#fff 40%,#f4ecfc);overflow:hidden}.summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:125px}.big{font-size:34px;font-weight:750;line-height:1.12;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ring{width:116px;height:116px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--purple) var(--pct),#e9dff4 0);position:relative}.ring:before{content:"";position:absolute;inset:10px;background:#fff;border-radius:50%}.ring>div{z-index:1;text-align:center;line-height:1.2}.ring strong{font-size:22px;display:block}.macro{background:#fff9;border:1px solid #eee5f5;border-radius:13px;padding:10px 8px;min-width:0}.macro strong{display:block;font-size:15px;white-space:nowrap;margin:5px 0}.track{height:7px;background:#efe7f4;border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px;max-width:100%;transition:width .25s}.macro:nth-child(1) .fill{background:#9374bd}.macro:nth-child(2) .fill{background:#dcab9a}.macro:nth-child(3) .fill{background:#80a99b}.seg{display:flex;background:#f0e9f6;padding:4px;gap:4px;border-radius:14px}.seg button{flex:1;background:transparent;color:var(--muted);font-size:13px;padding:8px;min-height:38px}.seg button.active{background:white;color:var(--purple);box-shadow:0 1px 5px #39275410}.mealgroup{margin:14px 0}.mealhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;border-top:1px solid var(--line);padding:11px 0}.entry strong{overflow-wrap:anywhere;display:block}.entry .actions{display:flex;flex-direction:column;gap:4px;flex-shrink:0}.entry .actions button{padding:5px 8px;font-size:12px;min-height:30px}.entry .meta{font-size:12px;color:var(--muted)}.planned{border-left:3px solid #c5b1e4;padding-left:9px}.empty{color:var(--muted);font-size:14px;padding:14px 0}.hint{background:#f4eef9;border-radius:14px;padding:12px;color:#665579;font-size:13px}.success{color:#49745e}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#ffffffef;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}.bottomnav button{flex:1;max-width:132px;background:transparent;color:var(--muted);padding:7px 3px;border-radius:14px;font-size:11px;line-height:1.2;min-height:54px}.bottomnav button span{display:block;font-size:22px;margin-bottom:4px}.bottomnav button.active{background:var(--soft);color:var(--purple)}[hidden]{display:none!important}.panel{animation:appear .24s ease}@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.mush{position:fixed;right:max(15px,calc((100vw - 680px)/2 + 15px));bottom:calc(79px + env(safe-area-inset-bottom));z-index:20;background:#fff;border:1px solid #e6daf0;box-shadow:0 6px 24px #4f306c25;width:63px;height:63px;padding:0;display:grid;place-items:center;border-radius:50%}.mush:active{transform:scale(.94)}.shroom{position:relative;width:49px;height:48px;display:block}.stem{position:absolute;background:#fff0d9;width:24px;height:29px;left:13px;top:17px;border-radius:9px 9px 12px 12px;border:1px solid #e9cdaa}.cap{background:#b18bd8;position:absolute;left:1px;top:1px;width:47px;height:27px;border-radius:50% 50% 25% 25%;border:1px solid #9573bb;z-index:2;box-shadow:inset 0 -4px 0 #9c76c3}.dot{position:absolute;background:#f7ecff;border-radius:50%;width:7px;height:7px}.dot.a{top:8px;left:9px}.dot.b{top:4px;left:23px;width:10px;height:8px}.dot.c{top:14px;left:31px;width:6px;height:6px}.eyes{position:absolute;z-index:3;top:29px;left:19px;width:4px;height:5px;border-radius:50%;background:#46324d;box-shadow:10px 0 #46324d}.smile{position:absolute;z-index:3;top:35px;left:23px;width:6px;height:4px;border-bottom:1.7px solid #744c65;border-radius:50%}.bubble{position:fixed;z-index:21;bottom:calc(151px + env(safe-area-inset-bottom));right:max(15px,calc((100vw - 680px)/2 + 15px));width:min(310px,calc(100vw - 30px));border:1px solid #e2d4ed;background:white;padding:16px;border-radius:19px;box-shadow:0 12px 40px #4e326c24}.bubble h3{color:var(--purple)}.toast{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));background:#42334f;color:white;border-radius:12px;padding:10px 15px;max-width:85vw;text-align:center;box-shadow:0 5px 12px #0002}.results{display:grid;gap:6px;max-height:300px;overflow:auto}.result{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:13px;padding:9px;background:#fff;text-align:left;color:var(--ink);min-height:50px;justify-content:space-between}.result small{display:block}.result span:first-child{min-width:0;overflow-wrap:anywhere}.result .plus{font-size:23px;color:var(--purple)}.catalogtools{display:grid;gap:8px}.check{display:flex;align-items:center;gap:9px;font-weight:500;min-height:32px}.check input{margin:0;flex-shrink:0}.preview{font-weight:650;background:var(--soft);padding:11px;border-radius:12px;color:#604885}.modal{position:fixed;inset:0;z-index:50;background:#271c3b70;display:flex;align-items:flex-end;justify-content:center;padding-top:12px}.sheet{width:min(680px,100%);background:var(--bg);border-radius:25px 25px 0 0;max-height:94dvh;overflow:auto;padding:18px 17px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 55px #21132a20}.sheet .card{padding:14px}.close{width:44px;padding:0;font-size:21px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#f7f2fc;padding:13px;border-radius:15px}.metric strong{display:block;font-size:23px;letter-spacing:-.5px}.chartbox{width:100%;height:auto;display:block;margin-top:12px}.barrow{display:grid;grid-template-columns:50px 1fr 70px;gap:9px;align-items:center;margin:10px 0;font-size:12px}.barrow .track{height:10px}.activityItem{border-top:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.activityItem:first-child{border-top:0}.trainingIcon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--soft);flex-shrink:0}.timer{font-size:52px;font-weight:750;letter-spacing:-2px;text-align:center;color:var(--purple);font-variant-numeric:tabular-nums}.activityItem .row{min-width:0}.activityItem strong{display:block}.photo{max-height:220px;max-width:100%;border-radius:14px;object-fit:contain;display:block;margin:auto}details summary{cursor:pointer;color:var(--purple);font-weight:650;padding:7px 0}.alertbox{font-size:13px;color:#865767;background:#fbedf0;border-radius:12px;padding:10px}.tiny{font-size:11px}.dateactions{display:flex;justify-content:center;margin-top:8px}.periodnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}.periodnav button{padding:6px 13px}.photoActions{display:flex;gap:8px;flex-wrap:wrap}.photoActions>*{flex:1;text-align:center}.countdown{font-size:13px;text-align:center}.wrapbottom{margin-bottom:10px}
+@media(min-width:650px){.wrap{padding-top:28px}.hero .big{font-size:39px}.card{padding:21px}}
+@media(max-width:350px){.wrap{padding:12px 10px 110px}.ring{width:94px;height:94px}.ring strong{font-size:19px}.big{font-size:28px}.macro strong{font-size:12px}.macro{padding:9px 6px}.card{padding:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>Мой рацион 🌿</h1>
-<small>Забота о себе каждый день</small>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="brandmark" aria-hidden="true">✦</div><div><small>Твой личный дневник</small><h1>Мой рацион</h1></div></div><button class="secondary small" id="todayTop">Сегодня</button></header>
+<div id="storageNotice" class="alertbox" hidden></div>
 
-<section>
-<label>Дата
-<input type="date" id="date">
-</label>
-<small>Съедено за день</small>
-<div class="big" id="calories">0 ккал</div>
-<progress id="progress" max="1800" value="0"></progress>
-<p id="remaining"></p>
-<div class="macros" id="macros"></div>
+<div id="diaryPanel" class="panel" style="touch-action:pan-y">
+<section class="card" id="swipeArea" style="touch-action:pan-y">
+  <div class="datebar"><button class="secondary" id="prevDay" aria-label="Предыдущий день">‹</button><div class="datetext"><strong id="dateTitle"></strong><input type="date" id="date" aria-label="Выбрать дату"></div><button class="secondary" id="nextDay" aria-label="Следующий день">›</button></div>
+  <div class="weekstrip" id="weekstrip"></div><div class="sub" style="text-align:center;margin-top:7px">Листай дни свайпом или выбери дату</div>
 </section>
-
-<section>
-<h2>Добавить блюдо</h2>
-<form id="foodForm">
-<input id="food" placeholder="Название блюда" required>
-<select id="meal">
-<option>Завтрак</option>
-<option>Обед</option>
-<option>Ужин</option>
-<option>Перекус</option>
-</select>
-<label>Вес порции, г
-<input id="grams" type="number" min="1" step="any" value="100" required>
-</label>
-<p><small>Пищевая ценность на 100 г</small></p>
-<div class="grid">
-<label>Калории
-<input id="kcal" type="number" min="0" step="any" required>
-</label>
-<label>Белки
-<input id="protein" type="number" min="0" step="any" value="0">
-</label>
-<label>Жиры
-<input id="fat" type="number" min="0" step="any" value="0">
-</label>
-<label>Углеводы
-<input id="carbs" type="number" min="0" step="any" value="0">
-</label>
+<section class="card hero">
+  <div class="row between"><h2 id="summaryHeading">Итог дня</h2><span class="pill" id="summaryPill"></span></div>
+  <div class="summary"><div><div class="sub" id="summaryLabel">Съедено</div><div class="big" id="calories">0 ккал</div><div class="sub" id="remaining"></div></div><div class="ring" id="ring" style="--pct:0%"><div><strong id="ringValue">0%</strong><small>ориентира</small></div></div></div>
+  <div class="grid3" id="macros"></div><p class="sub sp" id="planInfo"></p>
+</section>
+<div class="grid2"><button id="addFood" class="full">＋ Добавить еду</button><button id="addPlan" class="secondary full">♡ Запланировать</button></div>
+<section class="card">
+  <div class="row between"><h2>Приёмы пищи</h2><span class="sub" id="entryCount"></span></div><div id="entries"></div>
+</section>
+<section class="card" id="adviceCard">
+  <div class="row between"><h2>Совет грибочка</h2><span class="pill">🍄‍🟫 Забота</span></div><p class="sp" id="dayAdvice"></p><small class="sp" style="display:block">По записанным блюдам, не медицинская рекомендация.</small><button class="secondary full sp" id="anotherAdvice">Ещё совет</button>
+</section>
 </div>
-<button type="submit">Добавить в дневник</button>
-</form>
-<button class="secondary" onclick="photoHelp()">📷 Оценить блюдо по фото</button>
-</section>
 
-<section>
-<h2>Дневник питания</h2>
-<div id="entries"></div>
-</section>
+<div id="statsPanel" class="panel" hidden>
+<section class="card">
+<h2>Статистика</h2><div class="seg sp" id="periodSeg"><button data-period="week" class="active">Неделя</button><button data-period="month">Месяц</button></div><div class="periodnav"><button class="secondary" id="periodPrev" aria-label="Предыдущий период">‹</button><strong id="periodLabel"></strong><button class="secondary" id="periodNext" aria-label="Следующий период">›</button></div><div id="statsMetrics" class="statgrid"></div><p class="sub sp" id="statsNote"></p></section>
+<section class="card"><div class="row between"><h2>Калории по дням</h2><span class="sub">ккал</span></div><div id="statsBars"></div></section>
+<section class="card"><div class="row between"><h2>Баланс рациона</h2></div><p id="periodAdvice" class="sp"></p><div id="macroStats" class="grid3 sp"></div><p class="sub sp">Сводка учитывает только дни с записанным питанием.</p></section>
+<section class="card"><h2>Календарь</h2><div id="calendar" class="sp"></div></section>
+</div>
 
-<section>
-<h2>Мой вес</h2>
-<form id="weightForm">
-<input id="weight" type="number" min="20" max="400" step="0.1" placeholder="Текущий вес, кг" required>
-<button>Записать вес</button>
-</form>
-<canvas id="chart" width="480" height="160"></canvas>
-<div id="weightHistory"></div>
-</section>
+<div id="activityPanel" class="panel" hidden>
+<section class="card"><div class="row between"><div><h2>Движение в радость</h2><p class="sub sp" id="activityDate"></p></div><span class="pill" id="activityCount"></span></div><p class="sp">Выбери комфортную нагрузку. Отдых — тоже часть заботы о себе.</p><p class="sub sp">Начинай спокойно, делай паузы по самочувствию. При боли, головокружении или необычной одышке остановись. Если есть противопоказания, уточни нагрузку у врача.</p></section>
+<section class="card"><h2>Домашние тренировки</h2><div id="workoutList" class="sp"></div></section>
+<section class="card"><h2>Моя активность</h2><div id="activityHistory" class="sp"></div><button class="secondary full sp" id="addWalk">＋ Отметить прогулку / свою тренировку</button></section>
+<section class="card"><h2>Мягкое напоминание</h2><label class="check sp"><input type="checkbox" id="reminderEnabled">Напоминать о движении</label><label>Удобное время<input type="time" id="reminderTime" value="18:00"></label><button class="secondary full sp" id="saveReminder">Сохранить</button><small class="sp" style="display:block">Грибочек напомнит в открытом приложении после указанного времени. Закрытое приложение уведомления не отправляет.</small></section>
+</div>
 
-<section>
-<h2>История питания</h2>
-<div id="history"></div>
-</section>
+<div id="weightPanel" class="panel" hidden>
+<section class="card"><h2>Динамика веса</h2><div class="sub sp" id="lastWeight">Нет записей веса</div><div class="seg sp" id="weightSeg"><button data-weight-period="month" class="active">30 дней</button><button data-weight-period="all">Всё время</button></div><div id="weightGraph"></div><p class="sub sp">Колебания веса естественны. График — наблюдение, не оценка твоих усилий.</p></section>
+<section class="card"><h2>Записать вес</h2><form id="weightForm" class="stack sp"><label>Дата<input type="date" id="weightDate" required></label><label>Вес, кг<input id="weight" type="number" min="1" max="500" step=".1" inputmode="decimal" placeholder="Например, 74,0" required></label><button>Сохранить запись</button></form></section>
+<section class="card"><h2>История веса</h2><div id="weightHistory"></div></section>
+</div>
 
-<section>
-<details>
-<summary>⚙️ Настройки и резервная копия</summary>
-<form id="settings">
-<label>Калории
-<input id="target0" type="number" min="1" required>
-</label>
-<label>Белки, г
-<input id="target1" type="number" min="1" required>
-</label>
-<label>Жиры, г
-<input id="target2" type="number" min="1" required>
-</label>
-<label>Углеводы, г
-<input id="target3" type="number" min="1" required>
-</label>
-<button>Сохранить настройки</button>
-</form>
-<button class="secondary" onclick="backup()">Скачать резервную копию</button>
-<label>Восстановить данные
-<input type="file" id="restore" accept=".json">
-</label>
-</details>
-</section>
-<small id="notice">Данные сохраняются в браузере этого устройства.</small>
+<div id="settingsPanel" class="panel" hidden>
+<section class="card"><h2>Мои ориентиры</h2><p class="sub sp">Те же ориентиры из прежнего дневника. Их можно менять или скрыть; это не обязательные лимиты и не рекомендации врача.</p><form id="settingsForm" class="stack sp"><label class="check"><input type="checkbox" id="showTargets">Показывать ориентиры и остаток</label><div class="grid2"><label>Калории, ккал<input id="target0" type="number" min="1" step="1" required></label><label>Белки, г<input id="target1" type="number" min="1" step="1" required></label><label>Жиры, г<input id="target2" type="number" min="1" step="1" required></label><label>Углеводы, г<input id="target3" type="number" min="1" step="1" required></label></div><button>Сохранить настройки</button></form></section>
+<section class="card"><h2>Мои продукты</h2><p class="sub sp">Добавляй собственные блюда по этикетке или рецепту. Они появятся в поиске.</p><button class="secondary full sp" id="createCustom">＋ Добавить свой продукт</button><div id="customList" class="sp"></div></section>
+<section class="card"><h2>Грибочек</h2><label class="check sp"><input type="checkbox" id="mushEnabled">Показывать подсказки автоматически</label><button id="saveMush" class="secondary full sp">Сохранить</button></section>
+<section class="card"><h2>Резервная копия</h2><p class="sub sp">Данные хранятся только в этом браузере, не в публичном GitHub. При очистке браузера или смене устройства записи могут пропасть.</p><button id="backup" class="secondary full sp">Скачать резервную копию</button><label class="sp">Восстановить из прежней или новой копии<input type="file" id="restore" accept=".json,application/json"></label></section>
+<section class="card"><h2>О приложении</h2><p class="sub sp" id="dbInfo"></p><p class="sub sp">Встроенные КБЖУ — приблизительный справочник, не проверенная база конкретных брендов. Используй этикетку, взвешенную порцию или свой рецепт для точности. <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">FoodData Central</a> — дополнительный справочник.</p><p class="sub sp">Советы основаны на разнообразии записанных групп продуктов, а не на диагнозах или запретах. <a href="https://www.myplate.gov/" target="_blank" rel="noopener">MyPlate</a> · <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS: домашние упражнения</a>.</p><p class="sub sp">Автоматический ИИ по фото пока не подключён. Можно сделать фотографию и открыть ChatGPT; ничего не отправляется из приложения автоматически.</p></section>
+</div>
 </main>
+<nav class="bottomnav" aria-label="Разделы"><button data-tab="diary" class="active"><span>▤</span>Дневник</button><button data-tab="stats"><span>▥</span>Статистика</button><button data-tab="activity"><span>✿</span>Движение</button><button data-tab="weight"><span>↗</span>Вес</button><button data-tab="settings"><span>⚙</span>Настройки</button></nav>
+<button class="mush" id="mushBtn" aria-label="Открыть грибочка-помощника"><span class="shroom" aria-hidden="true"><span class="stem"></span><span class="cap"><i class="dot a"></i><i class="dot b"></i><i class="dot c"></i></span><i class="eyes"></i><i class="smile"></i></span></button>
+<aside class="bubble" id="bubble" hidden><div class="row between"><h3>Твой грибочек</h3><button class="ghost small" id="closeBubble" aria-label="Закрыть">✕</button></div><p id="bubbleText" class="sp"></p><button class="secondary small full sp" id="nextBubble">Ещё немного поддержки</button></aside>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<div class="modal" id="foodModal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="foodTitle">
+<div class="row between"><h2 id="foodTitle">Добавить еду</h2><button class="secondary close" data-close="foodModal" aria-label="Закрыть">✕</button></div>
+<div class="seg sp" id="foodMode"><button data-food-mode="search" class="active">Поиск</button><button data-food-mode="manual">Вручную</button><button data-food-mode="photo">По фото</button></div>
+<div id="searchBox" class="card"><div class="catalogtools"><label>Продукт или блюдо<input id="query" placeholder="Например, пюре, паста, йогурт" autocomplete="off"></label><select id="category" aria-label="Категория"><option value="">Все категории</option></select><div id="resultCount" class="sub"></div><div class="results" id="results"></div><button class="secondary full" id="moreResults" hidden>Показать ещё</button></div></div>
+<div id="photoBox" class="card" hidden><h3>Фото блюда</h3><p class="sub sp">Фото можно сделать прямо сейчас. Автоматического распознавания пока нет: открой ChatGPT и самостоятельно загрузи этот снимок для приблизительной оценки.</p><label class="sp">Камера или галерея<input type="file" id="photoInput" accept="image/*"></label><img id="photoPreview" class="photo sp" alt="Фото выбранного блюда" hidden><div class="photoActions sp"><button class="secondary small" id="copyPhotoPrompt">Скопировать запрос</button><a href="https://chatgpt.com/" target="_blank" rel="noopener" class="pill" style="justify-content:center;text-decoration:none">Открыть ChatGPT</a></div><button class="secondary full sp" id="photoManual">Внести полученные значения</button></div>
+<form id="foodForm" class="card stack">
+<label>Название блюда<input id="food" required placeholder="Выбери из поиска или введи название"></label>
+<div class="grid2" id="mealRow"><label>Приём пищи<select id="meal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option></select></label><label>Вес порции, г<input id="grams" type="number" min="0.1" max="100000" step="any" value="100" inputmode="decimal" required></label></div>
+<div id="entryDateRow"><label>Дата записи<input id="foodDate" type="date" required></label><label class="check sp"><input type="checkbox" id="planned">Только запланировано, ещё не съедено</label></div>
+<div class="row between"><strong>КБЖУ на 100 г</strong><small id="sourceLabel"></small></div>
+<div class="grid2"><label>Калории<input id="kcal" type="number" min="0" max="1000" step="any" inputmode="decimal" required></label><label>Белки, г<input id="protein" type="number" min="0" max="100" step="any" inputmode="decimal" required></label><label>Жиры, г<input id="fat" type="number" min="0" max="100" step="any" inputmode="decimal" required></label><label>Углеводы, г<input id="carbs" type="number" min="0" max="100" step="any" inputmode="decimal" required></label></div>
+<div id="portionPreview" class="preview">Введите пищевую ценность</div><label class="check" id="saveCustomRow"><input type="checkbox" id="saveCustom">Сохранить как мой продукт</label><button type="submit" id="saveFood">Добавить в дневник</button>
+</form>
+</div></div>
+
+<div class="modal" id="workoutModal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="workoutTitle"><div class="row between"><h2 id="workoutTitle"></h2><button class="secondary close" id="closeWorkout" aria-label="Закрыть">✕</button></div><section class="card"><div id="stepNum" class="sub"></div><h2 id="stepTitle" class="sp"></h2><p id="stepText" class="sp"></p><div class="timer" id="timer">00:00</div><div class="countdown" id="timerHint"></div><div class="grid2 sp"><button id="timerToggle">Старт</button><button id="timerReset" class="secondary">Сброс</button></div><div class="grid2 sp"><button id="prevStep" class="secondary">‹ Назад</button><button id="nextStep">Дальше ›</button></div><button id="finishWorkout" class="secondary full sp">Завершить и записать</button></section><section class="card"><h3>Упражнения</h3><div id="steps"></div></section></div></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const today = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-const round = n => Math.round(n*10)/10;
-
-let data = {
- foods: [],
- weights: {},
- targets: [1800,110,60,205]
-};
-
-try {
- const saved = localStorage.getItem("myRation");
- if(saved) data = JSON.parse(saved);
-} catch(e) {
- $("notice").textContent="Не удалось загрузить сохранённые данные.";
+"use strict";
+const BUILTIN = [{"name":"Картофельное пюре","v":[110.0,2.0,4.0,16.5],"aliases":"пюре,картошка пюре","group":"Гарниры и крупы"},{"name":"Картофель варёный","v":[82.0,2.0,0.4,17.5],"aliases":"картошка отварная","group":"Гарниры и крупы"},{"name":"Картофель запечённый","v":[93.0,2.5,0.1,21.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Картофель жареный","v":[192.0,2.8,9.5,24.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Картофель фри","v":[312.0,3.4,15.0,41.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Гречка варёная","v":[110.0,4.2,1.1,21.0],"aliases":"гречневая каша,гречка","group":"Гарниры и крупы"},{"name":"Рис белый варёный","v":[130.0,2.7,0.3,28.0],"aliases":"рис","group":"Гарниры и крупы"},{"name":"Рис бурый варёный","v":[123.0,2.7,1.0,25.6],"aliases":"","group":"Гарниры и крупы"},{"name":"Рис басмати варёный","v":[121.0,3.5,0.4,25.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Рис жасмин варёный","v":[130.0,2.7,0.3,28.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Макароны варёные","v":[158.0,5.8,0.9,30.9],"aliases":"паста,спагетти","group":"Гарниры и крупы"},{"name":"Макароны из цельной пшеницы варёные","v":[149.0,6.0,1.7,30.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Булгур варёный","v":[83.0,3.1,0.2,18.6],"aliases":"булгур","group":"Гарниры и крупы"},{"name":"Кускус варёный","v":[112.0,3.8,0.2,23.2],"aliases":"кускус","group":"Гарниры и крупы"},{"name":"Киноа варёная","v":[120.0,4.4,1.9,21.3],"aliases":"киноа","group":"Гарниры и крупы"},{"name":"Перловка варёная","v":[123.0,2.3,0.4,28.2],"aliases":"перловка","group":"Гарниры и крупы"},{"name":"Пшённая каша на воде","v":[119.0,3.5,1.0,23.7],"aliases":"пшено","group":"Гарниры и крупы"},{"name":"Пшеничная каша на воде","v":[100.0,3.1,0.4,21.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Манная каша на молоке","v":[100.0,3.1,3.2,15.0],"aliases":"манка","group":"Гарниры и крупы"},{"name":"Овсяная каша на воде","v":[71.0,2.5,1.5,12.0],"aliases":"овсянка,геркулес","group":"Гарниры и крупы"},{"name":"Овсяная каша на молоке","v":[102.0,3.2,3.8,14.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Рисовая каша на молоке","v":[100.0,2.9,3.0,16.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Кукурузная каша на воде","v":[75.0,1.8,0.4,16.5],"aliases":"полента","group":"Гарниры и крупы"},{"name":"Овсяные хлопья сухие","v":[379.0,13.0,6.5,68.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Гречка сухая","v":[343.0,13.3,3.4,71.5],"aliases":"","group":"Гарниры и крупы"},{"name":"Рис белый сухой","v":[365.0,7.0,0.7,80.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Макароны сухие","v":[371.0,13.0,1.5,75.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Булгур сухой","v":[342.0,12.0,1.3,76.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Мюсли","v":[370.0,10.0,7.0,67.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Гранола","v":[470.0,10.0,20.0,64.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Лапша рисовая варёная","v":[109.0,0.9,0.2,25.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Фунчоза варёная","v":[85.0,0.2,0.1,21.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Картофельное пюре без молока и масла","v":[85.0,2.0,0.1,19.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Крупа киноа сухая","v":[368.0,14.0,6.0,64.0],"aliases":"","group":"Гарниры и крупы"},{"name":"Куриная грудка готовая","v":[165.0,31.0,3.6,0.0],"aliases":"курица,куриное филе","group":"Мясо, рыба и яйца"},{"name":"Куриная грудка сырая","v":[120.0,22.5,2.6,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Куриное бедро готовое","v":[209.0,26.0,11.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Куриные крылышки запечённые","v":[254.0,24.0,17.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Куриная голень запечённая","v":[185.0,27.0,8.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Куриная печень готовая","v":[167.0,24.5,6.5,0.9],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Филе индейки готовое","v":[147.0,30.0,2.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Говядина готовая","v":[250.0,26.0,15.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Говядина тушёная","v":[232.0,28.0,13.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Говяжья печень готовая","v":[191.0,29.0,5.0,5.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Свинина готовая","v":[242.0,27.0,14.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Свинина постная запечённая","v":[196.0,29.0,8.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Баранина готовая","v":[258.0,25.6,16.5,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Кролик тушёный","v":[173.0,32.0,4.7,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Котлета куриная","v":[190.0,16.0,11.0,7.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Котлета говяжья","v":[235.0,17.0,15.0,8.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Котлета рыбная","v":[170.0,13.0,9.0,9.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Тефтели мясные","v":[180.0,12.0,10.0,10.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Фрикадельки","v":[210.0,15.0,14.0,6.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Отбивная куриная","v":[215.0,20.0,12.0,7.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Отбивная свиная","v":[265.0,21.0,17.0,6.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Сосиски","v":[260.0,12.0,23.0,2.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Сардельки","v":[280.0,11.0,26.0,2.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Колбаса варёная","v":[250.0,12.0,22.0,2.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Колбаса копчёная","v":[420.0,22.0,36.0,1.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Ветчина","v":[145.0,17.0,8.0,1.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Бекон жареный","v":[541.0,37.0,42.0,1.4],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Тунец в собственном соку","v":[116.0,26.0,1.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Тунец в масле","v":[198.0,29.0,8.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Лосось готовый","v":[206.0,22.0,12.0,0.0],"aliases":"семга","group":"Мясо, рыба и яйца"},{"name":"Форель запечённая","v":[168.0,24.0,7.5,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Сёмга слабосолёная","v":[200.0,22.0,12.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Минтай готовый","v":[111.0,24.0,1.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Треска готовая","v":[105.0,23.0,0.9,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Хек готовый","v":[115.0,24.0,2.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Судак готовый","v":[119.0,24.0,2.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Скумбрия запечённая","v":[262.0,24.0,18.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Горбуша запечённая","v":[153.0,25.0,5.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Сельдь солёная","v":[217.0,20.0,15.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Сардины в масле","v":[208.0,25.0,11.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Шпроты в масле","v":[363.0,17.0,33.0,0.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Креветки варёные","v":[99.0,24.0,0.3,0.2],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Мидии варёные","v":[172.0,24.0,4.5,7.4],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Кальмар отварной","v":[92.0,16.0,1.4,3.1],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Крабовые палочки","v":[95.0,7.0,0.5,15.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Яйцо варёное","v":[155.0,13.0,11.0,1.1],"aliases":"яйцо,яйца","group":"Мясо, рыба и яйца"},{"name":"Яичница","v":[196.0,14.0,15.0,1.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Омлет","v":[154.0,10.0,12.0,2.0],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Яичный белок","v":[52.0,11.0,0.2,0.7],"aliases":"","group":"Мясо, рыба и яйца"},{"name":"Чечевица варёная","v":[116.0,9.0,0.4,20.0],"aliases":"чечевица","group":"Бобовые и растительный белок"},{"name":"Нут варёный","v":[164.0,8.9,2.6,27.4],"aliases":"нут","group":"Бобовые и растительный белок"},{"name":"Фасоль красная варёная","v":[127.0,8.7,0.5,23.0],"aliases":"фасоль","group":"Бобовые и растительный белок"},{"name":"Фасоль белая варёная","v":[139.0,9.7,0.4,25.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Горох варёный","v":[118.0,8.3,0.4,21.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Горошек зелёный","v":[81.0,5.4,0.4,14.5],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Хумус","v":[166.0,7.9,9.6,14.3],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Тофу твёрдый","v":[144.0,17.0,8.7,2.8],"aliases":"тофу","group":"Бобовые и растительный белок"},{"name":"Тофу мягкий","v":[61.0,7.0,3.7,1.2],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Темпе","v":[192.0,20.0,11.0,8.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Фалафель","v":[333.0,13.0,18.0,32.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Эдамаме","v":[121.0,12.0,5.0,9.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Соевое мясо приготовленное","v":[115.0,16.0,3.0,6.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Фасоль консервированная","v":[110.0,7.0,0.5,19.0],"aliases":"","group":"Бобовые и растительный белок"},{"name":"Огурец","v":[15.0,0.7,0.1,3.0],"aliases":"","group":"Овощи и зелень"},{"name":"Помидор","v":[18.0,0.9,0.2,3.9],"aliases":"томат","group":"Овощи и зелень"},{"name":"Помидоры черри","v":[18.0,0.9,0.2,3.9],"aliases":"черри","group":"Овощи и зелень"},{"name":"Морковь","v":[41.0,0.9,0.2,9.6],"aliases":"","group":"Овощи и зелень"},{"name":"Морковь варёная","v":[35.0,0.8,0.2,8.2],"aliases":"","group":"Овощи и зелень"},{"name":"Капуста белокочанная","v":[25.0,1.3,0.1,5.8],"aliases":"капуста","group":"Овощи и зелень"},{"name":"Капуста квашеная","v":[19.0,0.9,0.1,4.3],"aliases":"","group":"Овощи и зелень"},{"name":"Капуста пекинская","v":[16.0,1.2,0.2,3.2],"aliases":"","group":"Овощи и зелень"},{"name":"Капуста краснокочанная","v":[31.0,1.4,0.2,7.4],"aliases":"","group":"Овощи и зелень"},{"name":"Капуста тушёная","v":[75.0,2.0,4.0,8.0],"aliases":"","group":"Овощи и зелень"},{"name":"Брокколи варёная","v":[35.0,2.4,0.4,7.2],"aliases":"брокколи","group":"Овощи и зелень"},{"name":"Цветная капуста варёная","v":[23.0,1.8,0.5,4.1],"aliases":"","group":"Овощи и зелень"},{"name":"Брюссельская капуста","v":[43.0,3.4,0.3,9.0],"aliases":"","group":"Овощи и зелень"},{"name":"Кабачок","v":[17.0,1.2,0.3,3.1],"aliases":"","group":"Овощи и зелень"},{"name":"Кабачок тушёный","v":[35.0,1.2,1.8,4.0],"aliases":"","group":"Овощи и зелень"},{"name":"Баклажан","v":[25.0,1.0,0.2,5.9],"aliases":"","group":"Овощи и зелень"},{"name":"Баклажан запечённый без масла","v":[35.0,0.8,0.2,8.7],"aliases":"","group":"Овощи и зелень"},{"name":"Перец сладкий","v":[31.0,1.0,0.3,6.0],"aliases":"болгарский перец","group":"Овощи и зелень"},{"name":"Свёкла","v":[43.0,1.6,0.2,9.6],"aliases":"","group":"Овощи и зелень"},{"name":"Свёкла варёная","v":[44.0,1.7,0.2,10.0],"aliases":"","group":"Овощи и зелень"},{"name":"Тыква запечённая","v":[40.0,1.0,0.1,10.0],"aliases":"","group":"Овощи и зелень"},{"name":"Лук репчатый","v":[40.0,1.1,0.1,9.3],"aliases":"","group":"Овощи и зелень"},{"name":"Лук зелёный","v":[32.0,1.8,0.2,7.3],"aliases":"","group":"Овощи и зелень"},{"name":"Чеснок","v":[149.0,6.4,0.5,33.0],"aliases":"","group":"Овощи и зелень"},{"name":"Редис","v":[16.0,0.7,0.1,3.4],"aliases":"","group":"Овощи и зелень"},{"name":"Редька","v":[18.0,0.6,0.1,4.1],"aliases":"","group":"Овощи и зелень"},{"name":"Сельдерей","v":[16.0,0.7,0.2,3.0],"aliases":"","group":"Овощи и зелень"},{"name":"Шпинат","v":[23.0,2.9,0.4,3.6],"aliases":"","group":"Овощи и зелень"},{"name":"Руккола","v":[25.0,2.6,0.7,3.7],"aliases":"","group":"Овощи и зелень"},{"name":"Салат айсберг","v":[14.0,0.9,0.1,3.0],"aliases":"","group":"Овощи и зелень"},{"name":"Салат листовой","v":[15.0,1.4,0.2,2.9],"aliases":"","group":"Овощи и зелень"},{"name":"Петрушка","v":[36.0,3.0,0.8,6.3],"aliases":"","group":"Овощи и зелень"},{"name":"Укроп","v":[43.0,3.5,1.1,7.0],"aliases":"","group":"Овощи и зелень"},{"name":"Шампиньоны","v":[22.0,3.1,0.3,3.3],"aliases":"грибы","group":"Овощи и зелень"},{"name":"Вешенки","v":[33.0,3.3,0.4,6.0],"aliases":"","group":"Овощи и зелень"},{"name":"Шампиньоны жареные","v":[95.0,3.0,7.0,5.0],"aliases":"","group":"Овощи и зелень"},{"name":"Кукуруза варёная","v":[96.0,3.4,1.5,21.0],"aliases":"","group":"Овощи и зелень"},{"name":"Кукуруза консервированная","v":[70.0,2.0,1.0,15.0],"aliases":"","group":"Овощи и зелень"},{"name":"Оливки","v":[145.0,1.0,15.0,4.0],"aliases":"","group":"Овощи и зелень"},{"name":"Маслины","v":[116.0,0.8,11.0,6.0],"aliases":"","group":"Овощи и зелень"},{"name":"Огурцы солёные","v":[12.0,0.5,0.2,2.4],"aliases":"","group":"Овощи и зелень"},{"name":"Спаржа","v":[20.0,2.2,0.1,3.9],"aliases":"","group":"Овощи и зелень"},{"name":"Стручковая фасоль","v":[35.0,1.9,0.3,7.9],"aliases":"","group":"Овощи и зелень"},{"name":"Овощная смесь варёная","v":[60.0,2.5,0.5,12.0],"aliases":"","group":"Овощи и зелень"},{"name":"Яблоко","v":[52.0,0.3,0.2,14.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Банан","v":[89.0,1.1,0.3,23.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Апельсин","v":[47.0,0.9,0.1,12.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Груша","v":[57.0,0.4,0.1,15.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Авокадо","v":[160.0,2.0,14.7,8.5],"aliases":"","group":"Фрукты и ягоды"},{"name":"Виноград","v":[69.0,0.7,0.2,18.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Киви","v":[61.0,1.1,0.5,15.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Мандарин","v":[53.0,0.8,0.3,13.3],"aliases":"","group":"Фрукты и ягоды"},{"name":"Грейпфрут","v":[42.0,0.8,0.1,10.7],"aliases":"","group":"Фрукты и ягоды"},{"name":"Лимон","v":[29.0,1.1,0.3,9.3],"aliases":"","group":"Фрукты и ягоды"},{"name":"Помело","v":[38.0,0.8,0.04,9.6],"aliases":"","group":"Фрукты и ягоды"},{"name":"Ананас","v":[50.0,0.5,0.1,13.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Манго","v":[60.0,0.8,0.4,15.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Персик","v":[39.0,0.9,0.3,9.5],"aliases":"","group":"Фрукты и ягоды"},{"name":"Нектарин","v":[44.0,1.1,0.3,10.6],"aliases":"","group":"Фрукты и ягоды"},{"name":"Абрикос","v":[48.0,1.4,0.4,11.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Слива","v":[46.0,0.7,0.3,11.4],"aliases":"","group":"Фрукты и ягоды"},{"name":"Хурма","v":[70.0,0.6,0.2,19.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Гранат","v":[83.0,1.7,1.2,19.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Арбуз","v":[30.0,0.6,0.2,7.6],"aliases":"","group":"Фрукты и ягоды"},{"name":"Дыня","v":[34.0,0.8,0.2,8.2],"aliases":"","group":"Фрукты и ягоды"},{"name":"Клубника","v":[32.0,0.7,0.3,7.7],"aliases":"","group":"Фрукты и ягоды"},{"name":"Малина","v":[52.0,1.2,0.7,12.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Голубика","v":[57.0,0.7,0.3,14.5],"aliases":"","group":"Фрукты и ягоды"},{"name":"Черника","v":[57.0,0.7,0.3,14.5],"aliases":"","group":"Фрукты и ягоды"},{"name":"Смородина чёрная","v":[63.0,1.4,0.4,15.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Смородина красная","v":[56.0,1.4,0.2,14.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Вишня","v":[50.0,1.0,0.3,12.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Черешня","v":[63.0,1.1,0.2,16.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Клюква","v":[46.0,0.4,0.1,12.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Ежевика","v":[43.0,1.4,0.5,9.6],"aliases":"","group":"Фрукты и ягоды"},{"name":"Финики сушёные","v":[282.0,2.5,0.4,75.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Изюм","v":[299.0,3.1,0.5,79.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Курага","v":[241.0,3.4,0.5,63.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Чернослив","v":[240.0,2.2,0.4,64.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Инжир свежий","v":[74.0,0.8,0.3,19.0],"aliases":"","group":"Фрукты и ягоды"},{"name":"Молоко 2,5%","v":[52.0,3.0,2.5,4.7],"aliases":"молоко","group":"Молочные и альтернативы"},{"name":"Молоко 3,2%","v":[60.0,3.2,3.2,4.7],"aliases":"","group":"Молочные и альтернативы"},{"name":"Молоко 1%","v":[42.0,3.4,1.0,5.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Кефир 2,5%","v":[53.0,3.0,2.5,4.0],"aliases":"кефир","group":"Молочные и альтернативы"},{"name":"Кефир 1%","v":[41.0,3.0,1.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Ряженка 3,2%","v":[57.0,3.0,3.2,4.2],"aliases":"","group":"Молочные и альтернативы"},{"name":"Йогурт натуральный","v":[63.0,5.0,3.0,4.5],"aliases":"йогурт","group":"Молочные и альтернативы"},{"name":"Йогурт греческий 2%","v":[73.0,10.0,2.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Йогурт фруктовый","v":[95.0,4.0,3.0,13.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Творог 5%","v":[121.0,17.0,5.0,1.8],"aliases":"творог","group":"Молочные и альтернативы"},{"name":"Творог 9%","v":[159.0,16.0,9.0,3.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Творог 0%","v":[80.0,16.0,0.5,2.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сметана 20%","v":[206.0,2.5,20.0,3.4],"aliases":"сметана","group":"Молочные и альтернативы"},{"name":"Сметана 10%","v":[119.0,3.0,10.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сливки 10%","v":[118.0,3.0,10.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сливки 20%","v":[207.0,2.5,20.0,3.5],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сыр твёрдый","v":[350.0,25.0,27.0,2.0],"aliases":"сыр","group":"Молочные и альтернативы"},{"name":"Моцарелла","v":[280.0,22.0,21.0,2.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Фета","v":[265.0,14.0,21.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Брынза","v":[260.0,18.0,20.0,1.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Пармезан","v":[431.0,38.0,29.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сыр плавленый","v":[270.0,12.0,23.0,3.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Сыр творожный","v":[250.0,6.0,24.0,4.0],"aliases":"","group":"Молочные и альтернативы"},{"name":"Адыгейский сыр","v":[240.0,18.0,18.0,1.5],"aliases":"","group":"Молочные и альтернативы"},{"name":"Соевый напиток без сахара","v":[33.0,3.3,1.8,0.5],"aliases":"соевое молоко","group":"Молочные и альтернативы"},{"name":"Овсяный напиток","v":[46.0,1.0,1.5,7.0],"aliases":"овсяное молоко","group":"Молочные и альтернативы"},{"name":"Миндальный напиток без сахара","v":[15.0,0.6,1.2,0.4],"aliases":"миндальное молоко","group":"Молочные и альтернативы"},{"name":"Кокосовый напиток без сахара","v":[20.0,0.2,1.8,0.6],"aliases":"","group":"Молочные и альтернативы"},{"name":"Хлеб белый","v":[265.0,9.0,3.2,49.0],"aliases":"батон","group":"Хлеб и выпечка"},{"name":"Хлеб ржаной","v":[259.0,8.5,3.3,48.0],"aliases":"чёрный хлеб","group":"Хлеб и выпечка"},{"name":"Хлеб цельнозерновой","v":[247.0,13.0,3.4,41.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Хлеб бородинский","v":[220.0,6.8,1.3,43.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Хлебцы ржаные","v":[350.0,10.0,3.0,70.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Лаваш","v":[275.0,9.0,1.2,56.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Пита","v":[275.0,9.0,1.2,56.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Булочка пшеничная","v":[290.0,9.0,5.0,51.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Багет","v":[270.0,9.0,2.0,54.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Тортилья пшеничная","v":[310.0,8.0,8.0,52.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Сухари","v":[350.0,11.0,4.0,68.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Баранки","v":[310.0,10.0,2.0,64.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Сушки","v":[330.0,10.0,2.0,68.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Круассан","v":[406.0,8.0,21.0,46.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Слойка с яблоком","v":[340.0,5.0,17.0,43.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Слойка с сыром","v":[390.0,11.0,26.0,28.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Пирожок с картошкой","v":[255.0,6.0,10.0,35.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Пирожок с капустой","v":[235.0,6.0,9.0,33.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Пирожок с мясом","v":[290.0,10.0,15.0,29.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Хачапури","v":[300.0,12.0,15.0,29.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Блины без начинки","v":[190.0,6.0,7.0,26.0],"aliases":"блинчики,блины","group":"Хлеб и выпечка"},{"name":"Оладьи","v":[225.0,6.0,10.0,28.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Сырники","v":[230.0,12.0,10.0,23.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Вафли бельгийские","v":[290.0,6.0,13.0,37.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Лепёшка","v":[280.0,8.0,5.0,50.0],"aliases":"","group":"Хлеб и выпечка"},{"name":"Борщ","v":[50.0,2.5,2.0,5.5],"aliases":"","group":"Супы"},{"name":"Куриный суп","v":[45.0,3.0,2.0,4.0],"aliases":"","group":"Супы"},{"name":"Куриный бульон","v":[15.0,2.0,0.7,0.3],"aliases":"","group":"Супы"},{"name":"Овощной суп","v":[35.0,1.0,1.0,5.5],"aliases":"","group":"Супы"},{"name":"Грибной суп","v":[50.0,2.0,3.0,4.0],"aliases":"","group":"Супы"},{"name":"Суп-пюре тыквенный","v":[65.0,1.5,4.0,6.0],"aliases":"","group":"Супы"},{"name":"Суп-пюре грибной","v":[85.0,2.5,6.0,5.5],"aliases":"","group":"Супы"},{"name":"Суп-пюре чечевичный","v":[80.0,4.0,2.0,11.0],"aliases":"","group":"Супы"},{"name":"Гороховый суп","v":[70.0,4.0,2.0,9.0],"aliases":"","group":"Супы"},{"name":"Солянка","v":[75.0,5.0,5.0,3.0],"aliases":"","group":"Супы"},{"name":"Щи","v":[35.0,1.8,1.5,3.5],"aliases":"","group":"Супы"},{"name":"Рассольник","v":[55.0,2.5,2.0,6.5],"aliases":"","group":"Супы"},{"name":"Уха","v":[45.0,5.0,1.5,3.0],"aliases":"","group":"Супы"},{"name":"Окрошка на кефире","v":[60.0,3.0,2.5,6.0],"aliases":"","group":"Супы"},{"name":"Окрошка на квасе","v":[55.0,2.5,2.0,7.0],"aliases":"","group":"Супы"},{"name":"Харчо","v":[75.0,4.0,3.5,7.0],"aliases":"","group":"Супы"},{"name":"Том ям","v":[65.0,4.0,4.0,4.0],"aliases":"","group":"Супы"},{"name":"Мисо-суп","v":[35.0,2.5,1.0,4.0],"aliases":"","group":"Супы"},{"name":"Рамен с курицей","v":[90.0,5.0,3.0,11.0],"aliases":"","group":"Супы"},{"name":"Лапша куриная суп","v":[55.0,3.0,2.0,6.0],"aliases":"","group":"Супы"},{"name":"Салат Цезарь","v":[180.0,10.0,12.0,8.0],"aliases":"цезарь","group":"Салаты"},{"name":"Салат Оливье","v":[198.0,5.0,16.0,8.0],"aliases":"оливье","group":"Салаты"},{"name":"Винегрет","v":[115.0,2.0,7.0,11.0],"aliases":"","group":"Салаты"},{"name":"Салат Греческий","v":[120.0,4.0,9.0,6.0],"aliases":"греческий салат","group":"Салаты"},{"name":"Салат из огурцов и помидоров без масла","v":[20.0,1.0,0.2,4.0],"aliases":"","group":"Салаты"},{"name":"Салат из свежих овощей с маслом","v":[70.0,1.2,5.0,5.0],"aliases":"","group":"Салаты"},{"name":"Салат из капусты с морковью и маслом","v":[70.0,1.5,4.0,8.0],"aliases":"","group":"Салаты"},{"name":"Морковь по-корейски","v":[130.0,1.2,9.0,11.0],"aliases":"","group":"Салаты"},{"name":"Свёкла с чесноком и маслом","v":[100.0,2.0,6.0,10.0],"aliases":"","group":"Салаты"},{"name":"Салат с крабовыми палочками","v":[160.0,5.0,10.0,12.0],"aliases":"","group":"Салаты"},{"name":"Салат Мимоза","v":[210.0,8.0,17.0,6.0],"aliases":"","group":"Салаты"},{"name":"Селёдка под шубой","v":[195.0,6.0,15.0,9.0],"aliases":"","group":"Салаты"},{"name":"Салат с тунцом и овощами","v":[115.0,10.0,6.0,5.0],"aliases":"","group":"Салаты"},{"name":"Салат с курицей и овощами","v":[125.0,12.0,6.0,6.0],"aliases":"","group":"Салаты"},{"name":"Капрезе","v":[170.0,9.0,13.0,4.0],"aliases":"","group":"Салаты"},{"name":"Салат из морской капусты","v":[70.0,1.0,5.0,5.0],"aliases":"","group":"Салаты"},{"name":"Плов","v":[190.0,7.0,8.0,23.0],"aliases":"","group":"Готовые блюда"},{"name":"Плов с курицей","v":[175.0,8.0,6.0,22.0],"aliases":"","group":"Готовые блюда"},{"name":"Пельмени варёные","v":[250.0,12.0,12.0,23.0],"aliases":"пельмени","group":"Готовые блюда"},{"name":"Вареники с картофелем","v":[170.0,5.0,3.0,30.0],"aliases":"","group":"Готовые блюда"},{"name":"Вареники с творогом","v":[205.0,10.0,5.0,30.0],"aliases":"","group":"Готовые блюда"},{"name":"Вареники с вишней","v":[185.0,4.0,2.0,38.0],"aliases":"","group":"Готовые блюда"},{"name":"Манты","v":[250.0,11.0,13.0,22.0],"aliases":"","group":"Готовые блюда"},{"name":"Хинкали","v":[230.0,11.0,10.0,24.0],"aliases":"","group":"Готовые блюда"},{"name":"Голубцы","v":[145.0,8.0,7.0,12.0],"aliases":"","group":"Готовые блюда"},{"name":"Перец фаршированный","v":[130.0,7.0,6.0,12.0],"aliases":"","group":"Готовые блюда"},{"name":"Чахохбили","v":[150.0,13.0,9.0,4.0],"aliases":"","group":"Готовые блюда"},{"name":"Гуляш говяжий","v":[160.0,15.0,9.0,5.0],"aliases":"","group":"Готовые блюда"},{"name":"Бефстроганов","v":[200.0,14.0,14.0,5.0],"aliases":"","group":"Готовые блюда"},{"name":"Жаркое с картофелем и мясом","v":[160.0,8.0,8.0,14.0],"aliases":"","group":"Готовые блюда"},{"name":"Макароны по-флотски","v":[190.0,11.0,8.0,19.0],"aliases":"","group":"Готовые блюда"},{"name":"Спагетти Болоньезе","v":[150.0,8.0,5.0,18.0],"aliases":"болоньезе","group":"Готовые блюда"},{"name":"Паста Карбонара","v":[245.0,10.0,15.0,18.0],"aliases":"карбонара","group":"Готовые блюда"},{"name":"Паста с курицей в сливках","v":[210.0,11.0,11.0,17.0],"aliases":"","group":"Готовые блюда"},{"name":"Лазанья мясная","v":[170.0,11.0,8.0,14.0],"aliases":"","group":"Готовые блюда"},{"name":"Ризотто с грибами","v":[145.0,4.0,5.0,21.0],"aliases":"","group":"Готовые блюда"},{"name":"Фунчоза с овощами","v":[130.0,2.0,5.0,19.0],"aliases":"","group":"Готовые блюда"},{"name":"Лапша вок с курицей","v":[180.0,9.0,7.0,21.0],"aliases":"вок","group":"Готовые блюда"},{"name":"Курица терияки с рисом","v":[165.0,10.0,4.0,22.0],"aliases":"","group":"Готовые блюда"},{"name":"Овощное рагу","v":[65.0,2.0,3.0,9.0],"aliases":"","group":"Готовые блюда"},{"name":"Рагу из мяса и овощей","v":[145.0,10.0,8.0,9.0],"aliases":"","group":"Готовые блюда"},{"name":"Драники","v":[205.0,4.0,12.0,20.0],"aliases":"","group":"Готовые блюда"},{"name":"Запеканка творожная","v":[165.0,13.0,5.0,17.0],"aliases":"","group":"Готовые блюда"},{"name":"Запеканка картофельная с мясом","v":[170.0,9.0,9.0,14.0],"aliases":"","group":"Готовые блюда"},{"name":"Картофель с грибами","v":[125.0,3.0,6.0,15.0],"aliases":"","group":"Готовые блюда"},{"name":"Жюльен","v":[190.0,10.0,14.0,6.0],"aliases":"","group":"Готовые блюда"},{"name":"Курица в сливочном соусе","v":[190.0,18.0,12.0,3.0],"aliases":"","group":"Готовые блюда"},{"name":"Ролл Филадельфия","v":[165.0,8.0,7.0,18.0],"aliases":"","group":"Готовые блюда"},{"name":"Ролл Калифорния","v":[145.0,5.0,5.0,20.0],"aliases":"","group":"Готовые блюда"},{"name":"Ролл с огурцом","v":[95.0,2.0,0.5,21.0],"aliases":"","group":"Готовые блюда"},{"name":"Суши с лососем","v":[155.0,8.0,4.0,21.0],"aliases":"","group":"Готовые блюда"},{"name":"Суши с тунцом","v":[145.0,9.0,2.0,23.0],"aliases":"","group":"Готовые блюда"},{"name":"Запечённые роллы","v":[210.0,8.0,12.0,19.0],"aliases":"","group":"Готовые блюда"},{"name":"Пицца","v":[266.0,11.0,10.0,33.0],"aliases":"","group":"Готовые блюда"},{"name":"Пицца Маргарита","v":[240.0,10.0,9.0,30.0],"aliases":"","group":"Готовые блюда"},{"name":"Пицца Пепперони","v":[280.0,12.0,13.0,29.0],"aliases":"","group":"Готовые блюда"},{"name":"Пицца 4 сыра","v":[290.0,13.0,16.0,25.0],"aliases":"","group":"Готовые блюда"},{"name":"Бургер","v":[295.0,15.0,14.0,28.0],"aliases":"","group":"Готовые блюда"},{"name":"Чизбургер","v":[300.0,16.0,15.0,27.0],"aliases":"","group":"Готовые блюда"},{"name":"Шаурма","v":[215.0,11.0,10.0,20.0],"aliases":"шаверма","group":"Готовые блюда"},{"name":"Хот-дог","v":[290.0,11.0,17.0,24.0],"aliases":"","group":"Готовые блюда"},{"name":"Наггетсы","v":[290.0,15.0,19.0,15.0],"aliases":"","group":"Готовые блюда"},{"name":"Стрипсы куриные","v":[260.0,20.0,14.0,14.0],"aliases":"","group":"Готовые блюда"},{"name":"Сэндвич с ветчиной и сыром","v":[255.0,13.0,12.0,24.0],"aliases":"","group":"Готовые блюда"},{"name":"Сэндвич с курицей","v":[240.0,12.0,9.0,28.0],"aliases":"","group":"Готовые блюда"},{"name":"Тост с авокадо","v":[210.0,5.0,11.0,23.0],"aliases":"","group":"Готовые блюда"},{"name":"Брускетта с томатами","v":[165.0,5.0,6.0,23.0],"aliases":"","group":"Готовые блюда"},{"name":"Кесадилья с курицей","v":[260.0,14.0,14.0,21.0],"aliases":"","group":"Готовые блюда"},{"name":"Кесадилья с сыром","v":[310.0,13.0,18.0,24.0],"aliases":"","group":"Готовые блюда"},{"name":"Буррито","v":[210.0,10.0,8.0,25.0],"aliases":"","group":"Готовые блюда"},{"name":"Чебурек","v":[320.0,10.0,20.0,25.0],"aliases":"","group":"Готовые блюда"},{"name":"Белиш с мясом","v":[285.0,11.0,15.0,27.0],"aliases":"","group":"Готовые блюда"},{"name":"Самса","v":[310.0,10.0,17.0,30.0],"aliases":"","group":"Готовые блюда"},{"name":"Масло сливочное","v":[748.0,0.5,82.0,0.8],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Масло растительное","v":[884.0,0.0,100.0,0.0],"aliases":"масло подсолнечное","group":"Масла, орехи и соусы"},{"name":"Масло оливковое","v":[884.0,0.0,100.0,0.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Майонез","v":[680.0,1.0,75.0,1.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Кетчуп","v":[112.0,1.3,0.2,26.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Горчица","v":[66.0,4.0,4.0,6.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Соевый соус","v":[53.0,8.0,0.6,5.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Соус терияки","v":[90.0,3.0,0.0,20.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Соус барбекю","v":[170.0,1.0,0.6,40.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Соус чесночный","v":[340.0,2.0,34.0,8.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Песто","v":[460.0,5.0,47.0,6.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Томатная паста","v":[82.0,4.0,0.5,19.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Миндаль","v":[579.0,21.0,50.0,22.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Грецкий орех","v":[654.0,15.0,65.0,14.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Арахис","v":[567.0,26.0,49.0,16.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Кешью","v":[553.0,18.0,44.0,30.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Фисташки","v":[562.0,20.0,45.0,28.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Фундук","v":[628.0,15.0,61.0,17.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Кедровые орехи","v":[673.0,14.0,68.0,13.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Семечки подсолнечника","v":[584.0,21.0,51.0,20.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Семечки тыквенные","v":[559.0,30.0,49.0,11.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Семена чиа","v":[486.0,17.0,31.0,42.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Семена льна","v":[534.0,18.0,42.0,29.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Кунжут","v":[573.0,18.0,50.0,23.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Арахисовая паста","v":[588.0,25.0,50.0,20.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Тахини","v":[595.0,17.0,54.0,21.0],"aliases":"","group":"Масла, орехи и соусы"},{"name":"Сахар","v":[400.0,0.0,0.0,100.0],"aliases":"","group":"Сладости и десерты"},{"name":"Мёд","v":[304.0,0.3,0.0,82.0],"aliases":"","group":"Сладости и десерты"},{"name":"Варенье","v":[260.0,0.3,0.1,65.0],"aliases":"","group":"Сладости и десерты"},{"name":"Джем","v":[250.0,0.3,0.1,62.0],"aliases":"","group":"Сладости и десерты"},{"name":"Шоколад молочный","v":[535.0,7.7,30.0,59.0],"aliases":"","group":"Сладости и десерты"},{"name":"Шоколад тёмный","v":[598.0,7.8,43.0,46.0],"aliases":"","group":"Сладости и десерты"},{"name":"Шоколад белый","v":[539.0,5.9,32.0,59.0],"aliases":"","group":"Сладости и десерты"},{"name":"Мороженое","v":[207.0,3.5,11.0,24.0],"aliases":"","group":"Сладости и десерты"},{"name":"Мороженое фруктовое","v":[120.0,0.3,0.2,30.0],"aliases":"","group":"Сладости и десерты"},{"name":"Печенье","v":[450.0,6.0,19.0,64.0],"aliases":"","group":"Сладости и десерты"},{"name":"Печенье овсяное","v":[440.0,6.0,18.0,64.0],"aliases":"","group":"Сладости и десерты"},{"name":"Печенье песочное","v":[500.0,6.0,25.0,63.0],"aliases":"","group":"Сладости и десерты"},{"name":"Пряник","v":[350.0,5.0,5.0,72.0],"aliases":"","group":"Сладости и десерты"},{"name":"Зефир","v":[318.0,0.8,0.0,79.0],"aliases":"","group":"Сладости и десерты"},{"name":"Пастила","v":[310.0,0.5,0.0,77.0],"aliases":"","group":"Сладости и десерты"},{"name":"Мармелад","v":[320.0,0.5,0.0,79.0],"aliases":"","group":"Сладости и десерты"},{"name":"Халва","v":[515.0,12.0,30.0,50.0],"aliases":"","group":"Сладости и десерты"},{"name":"Щербет","v":[420.0,8.0,16.0,62.0],"aliases":"","group":"Сладости и десерты"},{"name":"Конфеты шоколадные","v":[500.0,5.0,28.0,58.0],"aliases":"","group":"Сладости и десерты"},{"name":"Карамель","v":[390.0,0.0,0.0,98.0],"aliases":"","group":"Сладости и десерты"},{"name":"Батончик шоколадный","v":[490.0,7.0,25.0,59.0],"aliases":"","group":"Сладости и десерты"},{"name":"Торт Наполеон","v":[420.0,6.0,28.0,35.0],"aliases":"","group":"Сладости и десерты"},{"name":"Торт Медовик","v":[360.0,6.0,18.0,45.0],"aliases":"","group":"Сладости и десерты"},{"name":"Торт Птичье молоко","v":[410.0,5.0,25.0,41.0],"aliases":"","group":"Сладости и десерты"},{"name":"Чизкейк","v":[321.0,6.0,23.0,25.0],"aliases":"","group":"Сладости и десерты"},{"name":"Тирамису","v":[290.0,5.0,20.0,23.0],"aliases":"","group":"Сладости и десерты"},{"name":"Эклер с кремом","v":[330.0,5.0,20.0,33.0],"aliases":"","group":"Сладости и десерты"},{"name":"Маффин","v":[370.0,5.0,18.0,47.0],"aliases":"","group":"Сладости и десерты"},{"name":"Брауни","v":[405.0,5.0,23.0,47.0],"aliases":"","group":"Сладости и десерты"},{"name":"Пончик","v":[420.0,6.0,23.0,48.0],"aliases":"","group":"Сладости и десерты"},{"name":"Панкейки","v":[225.0,6.0,8.0,32.0],"aliases":"","group":"Сладости и десерты"},{"name":"Пудинг молочный","v":[135.0,4.0,5.0,19.0],"aliases":"","group":"Сладости и десерты"},{"name":"Глазированный сырок","v":[390.0,8.0,24.0,36.0],"aliases":"","group":"Сладости и десерты"},{"name":"Попкорн без масла","v":[387.0,13.0,4.5,78.0],"aliases":"","group":"Сладости и десерты"},{"name":"Чипсы картофельные","v":[536.0,7.0,34.0,53.0],"aliases":"","group":"Сладости и десерты"},{"name":"Крекеры","v":[450.0,8.0,17.0,67.0],"aliases":"","group":"Сладости и десерты"},{"name":"Вода","v":[0.0,0.0,0.0,0.0],"aliases":"","group":"Напитки"},{"name":"Чай без сахара","v":[0.0,0.0,0.0,0.0],"aliases":"чай","group":"Напитки"},{"name":"Кофе без сахара","v":[2.0,0.1,0.0,0.0],"aliases":"кофе,американо","group":"Напитки"},{"name":"Эспрессо","v":[9.0,0.1,0.2,1.7],"aliases":"","group":"Напитки"},{"name":"Капучино без сахара","v":[45.0,2.5,2.0,4.0],"aliases":"капучино","group":"Напитки"},{"name":"Латте без сахара","v":[55.0,3.0,2.5,5.0],"aliases":"латте","group":"Напитки"},{"name":"Флэт уайт без сахара","v":[60.0,3.2,3.0,5.0],"aliases":"","group":"Напитки"},{"name":"Раф кофе","v":[115.0,2.0,9.0,7.0],"aliases":"раф","group":"Напитки"},{"name":"Какао на молоке","v":[85.0,3.5,3.0,11.0],"aliases":"","group":"Напитки"},{"name":"Горячий шоколад","v":[100.0,3.0,4.0,13.0],"aliases":"","group":"Напитки"},{"name":"Кола","v":[42.0,0.0,0.0,10.6],"aliases":"кока кола,пепси","group":"Напитки"},{"name":"Кола без сахара","v":[0.0,0.0,0.0,0.0],"aliases":"кола зеро","group":"Напитки"},{"name":"Лимонад","v":[45.0,0.0,0.0,11.0],"aliases":"","group":"Напитки"},{"name":"Апельсиновый сок","v":[45.0,0.7,0.2,10.4],"aliases":"","group":"Напитки"},{"name":"Яблочный сок","v":[46.0,0.1,0.1,11.3],"aliases":"","group":"Напитки"},{"name":"Томатный сок","v":[17.0,0.8,0.1,3.5],"aliases":"","group":"Напитки"},{"name":"Гранатовый сок","v":[54.0,0.2,0.3,13.0],"aliases":"","group":"Напитки"},{"name":"Компот","v":[45.0,0.1,0.0,11.0],"aliases":"","group":"Напитки"},{"name":"Морс","v":[45.0,0.0,0.0,11.0],"aliases":"","group":"Напитки"},{"name":"Квас","v":[27.0,0.2,0.0,6.0],"aliases":"","group":"Напитки"},{"name":"Смузи фруктовый","v":[65.0,0.8,0.3,15.0],"aliases":"","group":"Напитки"},{"name":"Молочный коктейль","v":[110.0,3.0,4.0,16.0],"aliases":"","group":"Напитки"}];
+const CATEGORIES = [...new Set(BUILTIN.map(p=>p.group))];
+const KEY="myRation";
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:1}).format(Math.round(n*10)/10);
+const norm=s=>String(s??"").toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9]+/g," ").trim();
+const dayStr=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const today=()=>dayStr(new Date());
+const asDate=s=>new Date(s+"T12:00:00");
+const shift=(s,n)=>{let d=asDate(s);d.setDate(d.getDate()+n);return dayStr(d)};
+const weekStart=s=>shift(s,-((asDate(s).getDay()+6)%7));
+const monthStart=s=>s.slice(0,7)+"-01";
+const monthShift=(s,n)=>{let d=asDate(monthStart(s));d.setMonth(d.getMonth()+n);return dayStr(d)};
+const dateLabel=(s,opts={day:"numeric",month:"long"})=>asDate(s).toLocaleDateString("ru-RU",opts);
+const isDate=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(asDate(x).getTime())&&dayStr(asDate(x))===x;
+const validN=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0;
+const validValues=v=>Array.isArray(v)&&v.length===4&&v.every(validN);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const blank=()=>({foods:[],weights:{},targets:[1800,110,60,205],custom:[],activities:[],prefs:{showTargets:true,mush:true,reminder:false,reminderTime:"18:00",lastRemind:"",lastMush:""}});
+const validTime=s=>typeof s==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+function normalizeData(x){
+ if(!x||!Array.isArray(x.foods)||!x.weights||typeof x.weights!=="object"||Array.isArray(x.weights)||!validValues(x.targets)||x.targets.some(v=>v<=0))throw Error("Некорректная копия");
+ if(!x.foods.every(r=>r&&typeof r.name==="string"&&isDate(r.date)&&validN(r.grams)&&r.grams>0&&validValues(r.values)))throw Error("Некорректные записи");
+ if(!Object.entries(x.weights).every(([d,w])=>isDate(d)&&validN(w)&&w>0))throw Error("Некорректные значения веса");
+ const def=blank();const knownMeals=["Завтрак","Обед","Ужин","Перекус"];
+ return {foods:x.foods.map(r=>({...r,id:uid(),planned:r.planned===true,meal:knownMeals.includes(r.meal)?r.meal:"Перекус",group:typeof r.group==="string"?r.group:""})),weights:{...x.weights},targets:[...x.targets],custom:Array.isArray(x.custom)?x.custom.filter(p=>p&&typeof p.name==="string"&&validValues(p.v)).map(p=>({name:p.name,group:typeof p.group==="string"?p.group:"Мои продукты",v:[...p.v],aliases:typeof p.aliases==="string"?p.aliases:"",id:uid()})):[],activities:Array.isArray(x.activities)?x.activities.filter(a=>a&&isDate(a.date)&&typeof a.name==="string"&&validN(a.minutes)).map(a=>({...a,id:uid()})):[],prefs:{...def.prefs,...(x.prefs&&typeof x.prefs==="object"?x.prefs:{}),reminderTime:validTime(x.prefs?.reminderTime)?x.prefs.reminderTime:"18:00"}};
 }
-
-$("date").value=today();
-
-function save(){
- try {
-  localStorage.setItem("myRation",JSON.stringify(data));
- } catch(e){
-  $("notice").textContent="Хранилище недоступно. Сделай резервную копию.";
- }
- render();
+let data=blank();let storageBlocked=false;
+try{const raw=localStorage.getItem(KEY);if(raw)data=normalizeData(JSON.parse(raw))}catch(e){storageBlocked=true;$("storageNotice").hidden=false;$("storageNotice").textContent="Не удалось прочитать прежние записи. Они не будут перезаписаны; восстанови резервную копию в настройках."}
+let selected=today(),tab="diary",period="week",weightPeriod="month",statsAnchor=selected,editId=null,customOnly=false,chosenGroup="",foodMode="search",resultLimit=14,photoURL=null,toastTimer,adviceIndex=0,mushIndex=0;
+function element(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
+function button(text,fn,cls="secondary small"){const b=element("button",text,cls);b.type="button";b.onclick=fn;return b}
+function persist(){if(storageBlocked)return false;try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){$("storageNotice").hidden=false;$("storageNotice").textContent="Не удалось сохранить данные в браузере. Скачай резервную копию.";return false}}
+function save(msg){let ok=persist();renderAll();if(msg)toast(ok?msg:"Изменения только в памяти — сохрани копию")}
+function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2400)}
+const allProducts=()=>[...data.custom,...BUILTIN];
+const knownGroup=r=>r.group||allProducts().find(p=>norm(p.name)===norm(r.name))?.group||"";
+const rowsDay=(d,plans=false)=>data.foods.filter(r=>r.date===d&&(plans||!r.planned));
+const totals=rows=>rows.reduce((a,r)=>a.map((v,i)=>v+r.values[i]),[0,0,0,0]);
+const labels=["Калории","Белки","Жиры","Углеводы"];
+const logged=d=>rowsDay(d).length>0;
+const plannedDay=d=>data.foods.some(x=>x.date===d&&x.planned);
+function changeDate(d){if(!isDate(d))return;selected=d;statsAnchor=d;adviceIndex=0;renderAll()}
+function switchTab(t){tab=t;["diary","stats","activity","weight","settings"].forEach(x=>$(x+"Panel").hidden=x!==t);document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));renderAll();window.scrollTo({top:0,behavior:"instant"})}
+function macroBox(i,value,target){let el=element("div",undefined,"macro");el.append(element("small",labels[i]));el.append(element("strong",fmt(value)+" г"+(data.prefs.showTargets?" / "+fmt(target):"")));if(data.prefs.showTargets){let t=element("div",undefined,"track"),f=element("div",undefined,"fill");f.style.width=Math.min(100,100*value/target)+"%";t.append(f);el.append(t)}return el}
+function renderDiary(){
+ $("date").value=selected;$("dateTitle").textContent=selected===today()?"Сегодня · "+dateLabel(selected):dateLabel(selected,{weekday:"short",day:"numeric",month:"long"});
+ const strip=$("weekstrip");strip.replaceChildren();let start=weekStart(selected);
+ for(let i=0;i<7;i++){let d=shift(start,i),b=button("",()=>changeDate(d),"daychip"+(d===selected?" active":"")+(logged(d)||plannedDay(d)||data.activities.some(a=>a.date===d)?" recorded":""));b.append(element("span",["Пн","Вт","Ср","Чт","Пт","Сб","Вс"][i]),element("b",asDate(d).getDate()),element("i"));if(d===selected)b.setAttribute("aria-current","date");strip.append(b)}
+ const rows=rowsDay(selected),plans=data.foods.filter(r=>r.date===selected&&r.planned),sums=totals(rows),target=data.targets[0],show=data.prefs.showTargets;
+ $("summaryPill").textContent=selected>today()?"Будущий день":selected===today()?"Сегодня":"Архив";
+ $("summaryLabel").textContent="Съедено";$("calories").textContent=fmt(sums[0])+" ккал";
+ $("remaining").textContent=show?(sums[0]<=target?"До ориентира: "+fmt(target-sums[0])+" ккал":"Ориентир превышен на "+fmt(sums[0]-target)+" ккал"):"Записано за выбранный день";
+ $("ring").hidden=!show;$("ring").style.setProperty("--pct",Math.min(100,sums[0]/target*100)+"%");$("ringValue").textContent=Math.round(sums[0]/target*100)+"%";
+ $("macros").replaceChildren(...[1,2,3].map(i=>macroBox(i,sums[i],data.targets[i])));
+ $("planInfo").textContent=plans.length?"Запланировано отдельно: "+fmt(totals(plans)[0])+" ккал · "+plans.length+" блюд":"";
+ $("entryCount").textContent=rows.length+" съедено · "+plans.length+" в плане";
+ const entries=$("entries");entries.replaceChildren();
+ for(const meal of ["Завтрак","Обед","Ужин","Перекус"]){const list=data.foods.filter(r=>r.date===selected&&r.meal===meal);const sec=element("div",undefined,"mealgroup"),head=element("div",undefined,"mealhead");head.append(element("h3",meal),element("small",list.length?fmt(totals(list.filter(r=>!r.planned))[0])+" ккал":""));sec.append(head);
+ if(!list.length){sec.append(button("＋ Добавить",()=>openFood(false,null,false,meal),"ghost small"))}else for(const r of list){let e=element("article",undefined,"entry"+(r.planned?" planned":"")),left=element("div"),act=element("div",undefined,"actions");left.append(element("strong",r.name),element("div",fmt(r.grams)+" г · "+fmt(r.values[0])+" ккал","meta"),element("div","Б "+fmt(r.values[1])+" · Ж "+fmt(r.values[2])+" · У "+fmt(r.values[3]),"meta"));if(r.planned){left.append(element("span","В плане","pill"));act.append(button("Съедено",()=>{if(r.date>today()){toast("Сначала выбери сегодняшний или прошедший день");return}r.planned=false;save("Записано как съеденное")}))}else act.append(button("В план",()=>{r.planned=true;save("Перенесено в план")},"ghost small"));act.append(button("Изменить",()=>openFood(r.planned,r)),button("Удалить",()=>{if(confirm("Удалить запись?")){data.foods=data.foods.filter(x=>x.id!==r.id);save("Запись удалена")}},"danger small"));e.append(left,act);sec.append(e)}
+ entries.append(sec)}
+ $("dayAdvice").textContent=advices(rows)[adviceIndex%advices(rows).length];
 }
-
-function element(tag,text){
- const el=document.createElement(tag);
- el.textContent=text;
- return el;
+function advices(rows){
+ if(!rows.length)return ["Начни с первого приёма пищи, когда удобно. Не нужно заполнять дневник идеально.","Прислушивайся к голоду и насыщению. Записи нужны для наблюдения, а не для оценки себя."];
+ const g=new Set(rows.map(knownGroup));const notes=[];
+ if(!g.has("Овощи и зелень")&&!g.has("Фрукты и ягоды")&&!g.has("Салаты"))notes.push("В записанном рационе пока не видно отдельных овощей или фруктов. Если удобно, добавь любимые продукты для разнообразия.");
+ if(!g.has("Бобовые и растительный белок")&&!g.has("Мясо, рыба и яйца")&&!g.has("Молочные и альтернативы"))notes.push("Для разнообразия можно добавить источник белка, который тебе подходит: например, фасоль, чечевицу, тофу или привычный продукт.");
+ if(!g.has("Гарниры и крупы")&&!g.has("Хлеб и выпечка"))notes.push("К приёму пищи можно добавить привычную крупу, хлеб или другой гарнир, если хочется.");
+ const processed=rows.filter(r=>/колбас|сосиск|чипс|сардельк|бекон|наггетс|сладк.*напит|лимонад/.test(norm(r.name))).length;
+ if(processed>0)notes.push("Если некоторые продукты с большим количеством соли, добавленного сахара или насыщенных жиров повторяются часто, можно иногда чередовать их с другими вариантами. Полностью исключать любимые блюда не обязательно.");
+ notes.push("Старайся питаться регулярно и выбирать то, что подходит твоему вкусу и самочувствию. Один приём пищи не определяет весь рацион.","Ты молодец, что наблюдаешь за собой. Не нужно компенсировать еду тренировками или пропускать следующий приём пищи.");
+ return notes;
 }
-
-function totals(rows){
- return rows.reduce(
- (a,r)=>a.map((v,i)=>v+r.values[i]),
- [0,0,0,0]
- );
+function periodBounds(){const start=period==="week"?weekStart(statsAnchor):monthStart(statsAnchor);const end=period==="week"?shift(start,6):shift(monthShift(start,1),-1);return [start,end]}
+function dateRange(start,end){const a=[];for(let d=start;d<=end&&a.length<370;d=shift(d,1))a.push(d);return a}
+function metric(label,value,suffix=""){const el=element("div",undefined,"metric");el.append(element("small",label),element("strong",value),element("small",suffix));return el}
+function renderStats(){
+ const [start,end]=periodBounds(),days=dateRange(start,end),rows=data.foods.filter(r=>!r.planned&&r.date>=start&&r.date<=end),active=[...new Set(rows.map(r=>r.date))],s=totals(rows),n=active.length;
+ $("periodLabel").textContent=period==="week"?dateLabel(start)+" – "+dateLabel(end):dateLabel(start,{month:"long",year:"numeric"});
+ document.querySelectorAll("[data-period]").forEach(b=>b.classList.toggle("active",b.dataset.period===period));
+ const acts=data.activities.filter(a=>a.date>=start&&a.date<=end);
+ const ws=Object.entries(data.weights).filter(([d])=>d>=start&&d<=end).sort();
+ $("statsMetrics").replaceChildren(metric("Среднее за записанный день",n?fmt(s[0]/n):"—","ккал"),metric("Дней с записями",n+" / "+days.length),metric("Активность",fmt(acts.reduce((a,b)=>a+b.minutes,0)),"минут · "+acts.length+" записей"),metric("Вес",ws.length?fmt(ws[ws.length-1][1])+" кг":"—",ws.length>1?"Изменение: "+(ws.at(-1)[1]-ws[0][1]>0?"+":"")+fmt(ws.at(-1)[1]-ws[0][1])+" кг":"Нет сравнения"));
+ $("statsNote").textContent=n?"Среднее рассчитано только по "+n+" дням с записями; незаполненные дни не считаются нулевыми.":"Пока нет записанного питания за этот период.";
+ const max=Math.max(1,...days.map(d=>totals(rowsDay(d))[0]));
+ $("statsBars").replaceChildren();
+ for(const d of days){if(period==="month"&&!logged(d))continue;const val=totals(rowsDay(d))[0],r=element("div",undefined,"barrow"),track=element("div",undefined,"track"),fill=element("div",undefined,"fill");fill.style.width=(val/max*100)+"%";fill.style.background="#a58ac7";track.append(fill);r.append(button(dateLabel(d,{day:"numeric",month:"numeric"}),()=>{changeDate(d);switchTab("diary")},"ghost small"),track,element("span",logged(d)?fmt(val):"—"));$("statsBars").append(r)}
+ if(!n&&period==="month")$("statsBars").append(element("p","Нет записей","empty"));
+ $("periodAdvice").textContent=advices(rows)[0];$("macroStats").replaceChildren(...[1,2,3].map(i=>macroBox(i,n?s[i]/n:0,data.targets[i])));
+ const cal=$("calendar");cal.replaceChildren();const container=element("div",undefined,"weekstrip");["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(x=>{const e=element("small",x);e.style.textAlign="center";container.append(e)});
+ const gridstart=weekStart(start),gridend=shift(weekStart(end),6);for(const d of dateRange(gridstart,gridend)){let chip=button("",()=>{changeDate(d);switchTab("diary")},"daychip"+(d===selected?" active":"")+(logged(d)||plannedDay(d)||data.activities.some(a=>a.date===d)?" recorded":""));chip.append(element("b",asDate(d).getDate()),element("i"));if(d<start||d>end)chip.style.opacity=".4";if(data.activities.some(a=>a.date===d))chip.append(element("small","✦"));container.append(chip)}cal.append(container);cal.append(element("small","Точка — запись питания или план; ✦ — активность."));
 }
-
-function render(){
- const day=$("date").value;
- const rows=data.foods.filter(r=>r.date===day);
- const sums=totals(rows);
- $("calories").textContent=round(sums[0])+" ккал";
- $("progress").max=data.targets[0];
- $("progress").value=sums[0];
-
- const left=data.targets[0]-sums[0];
- $("remaining").textContent=left>=0
- ? "До ориентира: "+round(left)+" ккал"
- : "Выше ориентира на "+round(-left)+" ккал";
-
- $("macros").replaceChildren();
-
- ["Белки","Жиры","Углеводы"].forEach((name,i)=>{
-  const box=document.createElement("div");
-  box.append(element("small",name));
-  box.append(element("p",round(sums[i+1])+" / "+data.targets[i+1]+" г"));
-  const bar=document.createElement("progress");
-  bar.max=data.targets[i+1];
-  bar.value=sums[i+1];
-  box.append(bar);
-  $("macros").append(box);
- });
-
- $("entries").replaceChildren();
- if(!rows.length){
-  $("entries").append(element("small","Пока нет записей."));
- }
-
- rows.forEach(r=>{
-  const a=document.createElement("article");
-  a.append(element("strong",r.name));
-  a.append(element("p",r.meal+" · "+r.grams+" г · "+round(r.values[0])+" ккал"));
-  a.append(element("small","Б: "+round(r.values[1])+" · Ж: "+round(r.values[2])+" · У: "+round(r.values[3])));
-  const del=element("button","Удалить");
-  del.className="secondary";
-  del.onclick=()=>{
-   data.foods=data.foods.filter(x=>x!==r);
-   save();
-  };
-  a.append(document.createElement("br"),del);
-  $("entries").append(a);
- });
-
- $("history").replaceChildren();
- const dates=[...new Set(data.foods.map(r=>r.date))].sort().reverse();
- dates.forEach(d=>{
-  const v=totals(data.foods.filter(r=>r.date===d));
-  const b=element("button",d+" · "+round(v[0])+" ккал");
-  b.className="secondary";
-  b.onclick=()=>{
-   $("date").value=d;
-   render();
-   window.scrollTo(0,0);
-  };
-  $("history").append(b);
- });
-
- data.targets.forEach((v,i)=>{
-  $("target"+i).value=v;
- });
- drawWeight();
+const workouts=[
+ {id:"morning",name:"Утренняя зарядка",icon:"☀",desc:"5 минут · мягко разбудить тело",steps:[["Спокойная ходьба на месте","Двигайся в удобном темпе, расслабь плечи.",60],["Круги плечами","Медленно вращай плечами назад и вперёд без напряжения.",45],["Подъёмы на носки","Держись за устойчивую опору, плавно поднимай и опускай пятки.",45],["Шаги в стороны","Небольшие шаги вправо и влево, колени мягкие.",60],["Потягивание и дыхание","Мягко потянись вверх, опусти руки, дыши спокойно.",60],["Пауза","Отдохни, попей воды при желании.",30]]},
+ {id:"pilates",name:"Пилатес для начинающих",icon:"◉",desc:"12 минут · коврик, спокойный темп",steps:[["Дыхание лёжа","Ляг на спину, согни колени. Дыши спокойно, не задерживая дыхание.",120],["Мягкие наклоны таза","Из того же положения слегка покачивай таз вперёд и назад в комфортной амплитуде.",120],["Скольжение пяткой","Медленно выпрямляй одну ногу по полу и возвращай, затем поменяй сторону.",120],["Ягодичный мостик","Если комфортно, плавно поднимай таз на небольшую высоту и опускай. Отдыхай между повторениями.",120],["Отведение колена","Лёжа с согнутыми ногами, осторожно отведи одно колено в сторону, верни, чередуй.",120],["Расслабление","Устройся удобно, отпусти напряжение и спокойно дыши.",120]]},
+ {id:"back",name:"Спина и осанка",icon:"✧",desc:"7 минут · мягкая подвижность",steps:[["Плечи вниз","Сядь или встань удобно, мягко опусти плечи и выпрямись.",60],["Сведение лопаток","Слегка сведи лопатки, не прогибаясь; расслабься. Повтори в удобном темпе.",60],["Повороты грудного отдела","Сидя на стуле, мягко поверни грудную клетку в одну и другую сторону.",90],["Кошка на четвереньках","Если удобно коленям и запястьям, плавно округляй и возвращай спину без сильного прогиба.",90],["Потягивание у стены","Руки на стене на комфортной высоте, слегка отступи и потянись.",60],["Спокойное дыхание","Вернись в удобное положение, отдохни.",60]]},
+ {id:"stretch",name:"Вечерняя растяжка",icon:"☾",desc:"8 минут · расслабление",steps:[["Плечи и руки","Мягко потяни одну руку перед грудью, затем другую, не дави.",90],["Икры у стены","Поставь одну ногу назад, пятка на полу, наклонись к стене. Поменяй ногу.",90],["Боковое потягивание","Плавно наклонись в сторону с рукой над головой, потом в другую.",90],["Задняя поверхность бедра","Сядь на устойчивый стул, вытяни одну ногу, наклонись слегка с прямой спиной. Поменяй.",90],["Расслабление шеи","Медленно наклони голову к плечу до лёгкого ощущения, не тяни руками.",60],["Отдых","Дыши ровно, расслабься.",60]]},
+ {id:"whole",name:"Всё тело без оборудования",icon:"✦",desc:"10 минут · устойчивый стул и стена",steps:[["Разминка","Ходьба на месте и мягкие движения руками.",120],["Встать и сесть","Используй устойчивый стул без колёс. Встань и плавно сядь, делай паузы.",90],["Отжимания от стены","Упрись ладонями в стену, согни руки и выпрями их в удобной амплитуде.",90],["Подъёмы на носки","Держась за стул, подними пятки и медленно опусти.",90],["Отведение ноги","Держась за опору, мягко отводи ногу в сторону, поочерёдно.",90],["Заминка","Медленно походи, расслабь плечи и восстанови дыхание.",120]]}
+];
+let activeWorkout=null,step=0,seconds=0,timerOn=false,timerUntil=0,timerInterval=null,workoutElapsed=0,stepElapsed=0;
+function renderActivity(){const list=$("workoutList");list.replaceChildren();$("activityDate").textContent=dateLabel(selected,{day:"numeric",month:"long",year:"numeric"});
+ const acts=data.activities.filter(a=>a.date===selected);$("activityCount").textContent=acts.length?fmt(acts.reduce((a,b)=>a+b.minutes,0))+" мин":"Пока без записей";
+ for(const w of workouts){const e=element("div",undefined,"activityItem"),r=element("div",undefined,"row"),txt=element("div");txt.append(element("strong",w.name),element("small",w.desc));r.append(element("div",w.icon,"trainingIcon"),txt);e.append(r,button("Начать",()=>openWorkout(w)));list.append(e)}
+ $("activityHistory").replaceChildren();
+ if(!acts.length)$("activityHistory").append(element("p","Активность за этот день пока не записана.","empty"));
+ for(const a of acts){const r=element("div",undefined,"entry"),info=element("div");info.append(element("strong",a.name),element("small",fmt(a.minutes)+" мин"));r.append(info,button("Удалить",()=>{if(confirm("Удалить запись активности?")){data.activities=data.activities.filter(x=>x.id!==a.id);save("Удалено")}},"danger small"));$("activityHistory").append(r)}
+ $("reminderEnabled").checked=!!data.prefs.reminder;$("reminderTime").value=data.prefs.reminderTime;
 }
-
-$("date").onchange=render;
-
-$("foodForm").onsubmit=e=>{
- e.preventDefault();
- const grams=Number($("grams").value);
- const values=["kcal","protein","fat","carbs"].map(
- id=>Number($(id).value)*grams/100
- );
- if(!(grams>0)||values.some(v=>!Number.isFinite(v)||v<0))return;
- data.foods.push({
-  date:$("date").value,
-  name:$("food").value.trim(),
-  meal:$("meal").value,
-  grams,
-  values
- });
- e.target.reset();
- save();
-};
-
-$("weightForm").onsubmit=e=>{
- e.preventDefault();
- data.weights[$("date").value]=Number($("weight").value);
- save();
-};
-
-function drawWeight(){
- const rows=Object.entries(data.weights).sort();
- $("weightHistory").replaceChildren();
- rows.slice().reverse().forEach(([d,w])=>{
-  $("weightHistory").append(element("p",d+" · "+w+" кг"));
- });
-
- const ctx=$("chart").getContext("2d");
- ctx.clearRect(0,0,480,160);
- if(!rows.length){
-  ctx.fillStyle="#796e88";
-  ctx.font="16px sans-serif";
-  ctx.fillText("Добавь первую запись веса",20,80);
-  return;
- }
-
- const lo=Math.min(...rows.map(r=>r[1]))-1;
- const hi=Math.max(...rows.map(r=>r[1]))+1;
- const points=rows.map((r,i)=>[
-  25+i*430/Math.max(1,rows.length-1),
-  140-(r[1]-lo)/(hi-lo)*120
- ]);
-
- ctx.strokeStyle="#8064a9";
- ctx.lineWidth=3;
- ctx.beginPath();
- points.forEach(([x,y],i)=>{
-  if(i)ctx.lineTo(x,y);
-  else ctx.moveTo(x,y);
- });
- ctx.stroke();
-
- points.forEach(([x,y],i)=>{
-  ctx.beginPath();
-  ctx.fillStyle="#8064a9";
-  ctx.arc(x,y,4,0,Math.PI*2);
-  ctx.fill();
-  ctx.font="12px sans-serif";
-  ctx.fillText(rows[i][1],x-12,y-10);
- });
+function openWorkout(w){if(selected>today()){toast("Для тренировки выбери сегодняшний или прошедший день");return}activeWorkout=w;step=0;workoutElapsed=0;stepElapsed=0;seconds=w.steps[0][2];stopTimer();showModal("workoutModal");renderWorkout()}
+function stopTimer(){if(timerOn){seconds=Math.max(0,Math.ceil((timerUntil-Date.now())/1000));timerOn=false}clearInterval(timerInterval);timerInterval=null}
+function renderWorkout(){if(!activeWorkout)return;let s=activeWorkout.steps[step];$("workoutTitle").textContent=activeWorkout.name;$("stepNum").textContent="Упражнение "+(step+1)+" из "+activeWorkout.steps.length;$("stepTitle").textContent=s[0];$("stepText").textContent=s[1];$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("timerToggle").textContent=timerOn?"Пауза":seconds===0?"Повторить":"Старт";$("timerHint").textContent=seconds===0?"Время вышло — можно переходить дальше":"Таймер можно остановить в любой момент";$("prevStep").disabled=step===0;$("nextStep").textContent=step===activeWorkout.steps.length-1?"Завершить":"Дальше ›";
+ const list=$("steps");list.replaceChildren();activeWorkout.steps.forEach((s,i)=>{const r=element("div",undefined,"entry");r.append(element("span",(i===step?"● ":"")+s[0]),element("small",fmt(s[2]/60)+" мин"));list.append(r)})}
+function tick(){seconds=Math.max(0,Math.ceil((timerUntil-Date.now())/1000));if(seconds===0){stopTimer();toast("Упражнение закончено. Отдохни, если хочется.")}renderWorkout()}
+function moveStep(n){stopTimer();workoutElapsed+=Math.max(0,activeWorkout.steps[step][2]-seconds);step=n;seconds=activeWorkout.steps[step][2];renderWorkout()}
+function finishWorkout(){stopTimer();let measured=workoutElapsed+Math.max(0,activeWorkout.steps[step][2]-seconds);let val=prompt("Сколько минут движения записать? (Можно исправить)",String(Math.max(1,Math.round(measured/60))));if(val===null){renderWorkout();return}let min=Number(val.replace(",","."));if(!Number.isFinite(min)||min<=0||min>1440){toast("Укажи длительность в минутах");renderWorkout();return}data.activities.push({id:uid(),date:selected,name:activeWorkout.name,minutes:min});activeWorkout=null;hideModal("workoutModal");save("Движение записано!")}
+function renderWeight(){
+ $("weightDate").value=selected<=today()?selected:today();const all=Object.entries(data.weights).sort();const rows=weightPeriod==="all"?all:all.filter(([d])=>d>=shift(today(),-29)&&d<=today());
+ $("lastWeight").textContent=all.length?"Последняя запись: "+fmt(all.at(-1)[1])+" кг · "+dateLabel(all.at(-1)[0]):"Нет записей веса";
+ document.querySelectorAll("[data-weight-period]").forEach(b=>b.classList.toggle("active",b.dataset.weightPeriod===weightPeriod));
+ const g=$("weightGraph");g.replaceChildren();if(!rows.length)g.append(element("p","Нет записей за этот период","empty"));else drawGraph(g,rows);
+ const list=$("weightHistory");list.replaceChildren();if(!all.length)list.append(element("p","Добавь первую запись, если хочешь следить за динамикой.","empty"));
+ all.slice().reverse().forEach(([d,w])=>{const r=element("div",undefined,"entry");let txt=element("div");txt.append(element("strong",fmt(w)+" кг"),element("small",dateLabel(d,{day:"numeric",month:"long",year:"numeric"})));r.append(txt,button("Удалить",()=>{if(confirm("Удалить запись веса?")){delete data.weights[d];save("Запись удалена")}},"danger small"));list.append(r)});
 }
-
-$("settings").onsubmit=e=>{
- e.preventDefault();
- data.targets=[0,1,2,3].map(i=>Number($("target"+i).value));
- save();
-};
-
-function photoHelp(){
- alert("Автоматический ИИ пока не подключён. Отправь фотографию блюда в ChatGPT, попроси оценить вес и КБЖУ на 100 г, затем внеси результат в дневник.");
+function drawGraph(parent,rows){
+ const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 320 178");s.setAttribute("class","chartbox");s.setAttribute("role","img");s.setAttribute("aria-label","График веса");const min=Math.min(...rows.map(x=>x[1]))-.5,max=Math.max(...rows.map(x=>x[1]))+.5;let first=asDate(rows[0][0]).getTime(),last=asDate(rows.at(-1)[0]).getTime(),span=last-first;
+ const x=d=>span?45+255*(asDate(d).getTime()-first)/span:172,y=v=>144-112*(v-min)/(max-min);
+ const svg=(tag,attrs,text)=>{let e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;s.append(e);return e};
+ for(let i=0;i<3;i++){let v=min+(max-min)*i/2;svg("line",{x1:45,y1:y(v),x2:300,y2:y(v),stroke:"#e9e1ef"});svg("text",{x:39,y:y(v)+4,"text-anchor":"end","font-size":10,fill:"#796f87"},fmt(v))}
+ if(rows.length>1)svg("polyline",{points:rows.map(([d,w])=>x(d)+","+y(w)).join(" "),fill:"none",stroke:"#9374bd","stroke-width":3,"stroke-linejoin":"round"});
+ for(const [d,w] of rows)svg("circle",{cx:x(d),cy:y(w),r:3.5,fill:"#7757a3"});svg("text",{x:45,y:165,"font-size":10,fill:"#796f87"},dateLabel(rows[0][0],{day:"numeric",month:"numeric"}));if(rows.length>1)svg("text",{x:300,y:165,"font-size":10,fill:"#796f87","text-anchor":"end"},dateLabel(rows.at(-1)[0],{day:"numeric",month:"numeric"}));parent.append(s);
 }
-
-function backup(){
- const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="my-ration-backup.json";
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+function renderSettings(){
+ data.targets.forEach((v,i)=>$("target"+i).value=v);$("showTargets").checked=!!data.prefs.showTargets;$("mushEnabled").checked=!!data.prefs.mush;
+ $("dbInfo").textContent="Версия 3.0 · "+BUILTIN.length+" встроенных продуктов и блюд + "+data.custom.length+" твоих.";
+ const l=$("customList");l.replaceChildren();if(!data.custom.length)l.append(element("small","Пока нет своих продуктов."));
+ data.custom.forEach(p=>{let e=element("div",undefined,"entry"),left=element("div");left.append(element("strong",p.name),element("small",fmt(p.v[0])+" ккал / 100 г"));e.append(left,button("Удалить",()=>{if(confirm("Убрать продукт из своего справочника? Записи останутся.")){data.custom=data.custom.filter(x=>x.id!==p.id);save("Продукт удалён")}},"danger small"));l.append(e)})
 }
-
-$("restore").onchange=async e=>{
- try{
-  const file=e.target.files[0];
-  if(!file)return;
-  const x=JSON.parse(await file.text());
-  if(!Array.isArray(x.foods)||
-     !x.weights||
-     !Array.isArray(x.targets)||
-     x.targets.length!==4||
-     !x.targets.every(v=>Number.isFinite(v)&&v>0)||
-     !x.foods.every(r=>typeof r.name==="string"&&
-      typeof r.date==="string"&&
-      Array.isArray(r.values)&&r.values.length===4&&
-      r.values.every(v=>Number.isFinite(v)&&v>=0))||
-     !Object.values(x.weights).every(v=>Number.isFinite(v)&&v>0)){
-   throw new Error();
-  }
-  if(confirm("Заменить текущие данные резервной копией?")){
-   data=x;
-   save();
-  }
- }catch(e){
-  alert("Не удалось восстановить данные.");
- }
-};
-
-render();
+function renderAll(){renderDiary();renderStats();renderActivity();renderWeight();renderSettings()}
+function showModal(id){$(id).hidden=false;document.body.style.overflow="hidden";$("bubble").hidden=true}
+function hideModal(id){$(id).hidden=true;document.body.style.overflow="";if(id==="foodModal"&&photoURL){URL.revokeObjectURL(photoURL);photoURL=null;$("photoPreview").hidden=true;$("photoPreview").removeAttribute("src")}}
+const fields=["kcal","protein","fat","carbs"];
+function valFields(){return fields.map(id=>Number($(id).value))}
+function isFilled(){return fields.every(id=>$(id).value.trim()!=="")&&validValues(valFields())}
+function setMode(mode){foodMode=mode;document.querySelectorAll("[data-food-mode]").forEach(b=>b.classList.toggle("active",b.dataset.foodMode===mode));$("searchBox").hidden=mode!=="search"||customOnly;$("photoBox").hidden=mode!=="photo"||customOnly;$("foodForm").hidden=mode==="photo"&&!customOnly;if(mode==="search")renderSearch()}
+function openFood(plan=false,r=null,custom=false,meal="Завтрак"){
+ editId=r?.id||null;customOnly=custom;chosenGroup=r?knownGroup(r):"";
+ $("foodForm").reset();$("query").value="";$("category").value="";$("photoInput").value="";$("photoPreview").hidden=true;$("sourceLabel").textContent="";
+ $("foodTitle").textContent=custom?"Мой продукт":r?"Изменить запись":plan?"Запланировать еду":"Добавить еду";
+ $("foodDate").value=r?.date||selected;$("meal").value=r?.meal||meal;$("grams").value=r?.grams||100;$("planned").checked=custom?false:(r?r.planned:plan||selected>today());
+ $("food").value=r?.name||"";fields.forEach((id,i)=>{$(id).value=r?String(+((r.values[i]*100/r.grams).toFixed(6))):""});
+ $("mealRow").hidden=custom;$("entryDateRow").hidden=custom;$("saveCustomRow").hidden=custom;$("foodMode").hidden=custom;$("portionPreview").hidden=custom;$("saveFood").textContent=custom?"Сохранить продукт":r?"Сохранить запись":$("planned").checked?"Добавить в план":"Добавить в дневник";
+ resultLimit=14;showModal("foodModal");setMode(custom||r?"manual":"search");preview();
+}
+function score(p,q){let name=norm(p.name),alias=norm(p.aliases);if(!q)return 1;if(name===q||String(p.aliases??"").split(",").some(s=>norm(s)===q))return 100;if(name.startsWith(q))return 80;if(name.includes(q)||alias.includes(q))return 60;const terms=q.split(" ");if(terms.every(t=>name.includes(t)||alias.includes(t)))return 40;return 0}
+function renderSearch(){let q=norm($("query").value),cat=$("category").value;let matches=allProducts().filter(p=>!cat||p.group===cat||(cat==="Мои продукты"&&data.custom.includes(p))).map(p=>({p,s:score(p,q)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);$("results").replaceChildren();$("resultCount").textContent=matches.length?"Найдено: "+matches.length:"Ничего не найдено. Можно ввести блюдо вручную.";
+ matches.slice(0,resultLimit).forEach(({p})=>{let r=button("",()=>chooseProduct(p),"result");let txt=element("span");txt.append(element("strong",p.name),element("small",fmt(p.v[0])+" ккал / 100 г · "+p.group));r.append(txt,element("span","+","plus"));$("results").append(r)});
+ $("moreResults").hidden=matches.length<=resultLimit;
+ if(q&&matches.length&&matches[0].s===100&&!editId&&foodMode==="search"){chooseProduct(matches[0].p,false)}
+}
+function chooseProduct(p,scroll=true){chosenGroup=p.group;$("food").value=p.name;fields.forEach((id,i)=>$(id).value=p.v[i]);$("sourceLabel").textContent=data.custom.includes(p)?"Твой продукт":"Примерная оценка";preview();if(scroll)$("foodForm").scrollIntoView({behavior:"smooth",block:"start"})}
+function preview(){if(!isFilled()||!Number($("grams").value)){$("portionPreview").textContent="Укажи КБЖУ и вес";return}const v=valFields().map(x=>x*Number($("grams").value)/100);$("portionPreview").textContent=fmt(v[0])+" ккал · Б "+fmt(v[1])+" г · Ж "+fmt(v[2])+" г · У "+fmt(v[3])+" г"}
+function storeCustom(name,v){let p={id:uid(),name,group:"Мои продукты",v:[...v],aliases:""};data.custom=data.custom.filter(x=>norm(x.name)!==norm(name));data.custom.unshift(p)}
+function photoPrompt(){return "Оцени приблизительно КБЖУ блюда на фото. Назови предполагаемые ингредиенты, примерный вес порции, калории, белки, жиры и углеводы на 100 г. Укажи неопределённость, особенно для масла и соусов. Не назначай ограничения."}
+const support=["Ты справишься! Маленькие шаги тоже важны.","Сегодня не нужно быть идеальной. Ты уже делаешь достаточно.","Если устала, отдохни. Забота о себе важнее очередной галочки.","Ты не обязана заслуживать еду. Пусть сегодняшний день будет добрым к тебе.","Даже если день пошёл не по плану, можно начать снова с любого момента.","Я верю в тебя. И хорошего тебе настроения!"];
+function showMush(s){$("bubbleText").textContent=s;$("bubble").hidden=false}
+function checkReminders(){if(document.visibilityState==="hidden"||!$("foodModal").hidden||!$("workoutModal").hidden)return;const d=today(),n=new Date(),time=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");if(data.prefs.reminder&&data.prefs.lastRemind!==d&&time>=data.prefs.reminderTime){data.prefs.lastRemind=d;persist();if(!data.activities.some(a=>a.date===d))showMush("Может, сегодня немного разомнёмся? Если устала после смены, можно выбрать отдых или короткую растяжку.")}}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hideModal(b.dataset.close));
+document.querySelectorAll("[data-food-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.foodMode));
+document.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{period=b.dataset.period;renderStats()});
+document.querySelectorAll("[data-weight-period]").forEach(b=>b.onclick=()=>{weightPeriod=b.dataset.weightPeriod;renderWeight()});
+$("todayTop").onclick=()=>{changeDate(today());switchTab("diary")};$("prevDay").onclick=()=>changeDate(shift(selected,-1));$("nextDay").onclick=()=>changeDate(shift(selected,1));$("date").onchange=()=>changeDate($("date").value);
+let touch=null;$("diaryPanel").addEventListener("touchstart",e=>{if(e.target.closest("input,button"))return;touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});$("diaryPanel").addEventListener("touchend",e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)changeDate(shift(selected,dx<0?1:-1))},{passive:true});$("diaryPanel").addEventListener("touchcancel",()=>touch=null);
+$("addFood").onclick=()=>openFood(false);$("addPlan").onclick=()=>openFood(true);$("createCustom").onclick=()=>openFood(false,null,true);$("anotherAdvice").onclick=()=>{adviceIndex++;renderDiary()};
+$("periodPrev").onclick=()=>{statsAnchor=period==="week"?shift(statsAnchor,-7):monthShift(statsAnchor,-1);renderStats()};$("periodNext").onclick=()=>{statsAnchor=period==="week"?shift(statsAnchor,7):monthShift(statsAnchor,1);renderStats()};
+[...CATEGORIES,"Мои продукты"].forEach(c=>{let o=element("option",c);o.value=c;$("category").append(o)});
+$("query").oninput=()=>{resultLimit=14;if(!editId){$("food").value="";fields.forEach(id=>$(id).value="");chosenGroup="";$("sourceLabel").textContent="";preview()}renderSearch()};$("category").onchange=()=>{resultLimit=14;renderSearch()};$("moreResults").onclick=()=>{resultLimit+=30;renderSearch()};
+$("food").oninput=()=>{chosenGroup="";$("sourceLabel").textContent="Ручной ввод"};fields.forEach(id=>$(id).oninput=()=>{$("sourceLabel").textContent="Ручной ввод";preview()});$("grams").oninput=preview;
+$("foodDate").onchange=()=>{if($("foodDate").value>today())$("planned").checked=true;$("saveFood").textContent=editId?"Сохранить запись":$("planned").checked?"Добавить в план":"Добавить в дневник"};
+$("planned").onchange=()=>{$("saveFood").textContent=editId?"Сохранить запись":$("planned").checked?"Добавить в план":"Добавить в дневник"};
+$("foodForm").onsubmit=e=>{e.preventDefault();const name=$("food").value.trim();if(!name||!isFilled())return toast("Заполни название и все четыре значения КБЖУ");const v=valFields();if(customOnly){storeCustom(name,v);hideModal("foodModal");save("Свой продукт сохранён");return}const grams=Number($("grams").value),d=$("foodDate").value;if(!isDate(d)||!Number.isFinite(grams)||grams<=0)return;const isPlan=$("planned").checked||d>today();const record={id:editId||uid(),date:d,name,meal:$("meal").value,grams,values:v.map(x=>x*grams/100),planned:isPlan,group:chosenGroup};
+ if($("saveCustom").checked)storeCustom(name,v);if(editId)data.foods=data.foods.map(r=>r.id===editId?record:r);else data.foods.push(record);selected=d;statsAnchor=d;hideModal("foodModal");save(isPlan?"Добавлено в план":"Сохранено в дневнике");switchTab("diary")};
+$("photoInput").onchange=e=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;$("photoPreview").hidden=true;let file=e.target.files[0];if(file&&file.type.startsWith("image/")){photoURL=URL.createObjectURL(file);$("photoPreview").src=photoURL;$("photoPreview").hidden=false}};
+$("copyPhotoPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(photoPrompt());toast("Запрос скопирован")}catch(e){prompt("Скопируй этот запрос:",photoPrompt())}};$("photoManual").onclick=()=>setMode("manual");
+$("weightForm").onsubmit=e=>{e.preventDefault();let d=$("weightDate").value,w=Number($("weight").value);if(!isDate(d)||d>today()||!Number.isFinite(w)||w<=0)return toast("Выбери корректную дату и вес");data.weights[d]=w;$("weight").value="";save("Вес записан")};
+$("settingsForm").onsubmit=e=>{e.preventDefault();let t=[0,1,2,3].map(i=>Number($("target"+i).value));if(t.some(x=>!Number.isFinite(x)||x<=0))return;data.targets=t;data.prefs.showTargets=$("showTargets").checked;save("Настройки сохранены")};
+$("saveMush").onclick=()=>{data.prefs.mush=$("mushEnabled").checked;save("Настройки грибочка сохранены")};
+$("saveReminder").onclick=()=>{data.prefs.reminder=$("reminderEnabled").checked;data.prefs.reminderTime=$("reminderTime").value||"18:00";data.prefs.lastRemind="";save("Напоминание сохранено");checkReminders()};
+$("addWalk").onclick=()=>{if(selected>today())return toast("Выбери сегодняшний или прошедший день");let name=prompt("Название активности:","Прогулка");if(!name||!name.trim())return;let v=prompt("Продолжительность в минутах:","20");if(v===null)return;let m=Number(v.replace(",","."));if(!Number.isFinite(m)||m<=0||m>1440)return toast("Укажи корректное время");data.activities.push({id:uid(),date:selected,name:name.trim(),minutes:m});save("Отлично, записано")};
+$("timerToggle").onclick=()=>{if(timerOn){stopTimer();renderWorkout();return}if(seconds===0)seconds=activeWorkout.steps[step][2];timerOn=true;timerUntil=Date.now()+seconds*1000;timerInterval=setInterval(tick,250);renderWorkout()};
+$("timerReset").onclick=()=>{stopTimer();seconds=activeWorkout.steps[step][2];renderWorkout()};$("prevStep").onclick=()=>{if(step>0)moveStep(step-1)};$("nextStep").onclick=()=>{if(step<activeWorkout.steps.length-1)moveStep(step+1);else finishWorkout()};$("finishWorkout").onclick=finishWorkout;$("closeWorkout").onclick=()=>{stopTimer();activeWorkout=null;hideModal("workoutModal")};
+$("mushBtn").onclick=()=>{$("bubble").hidden?showMush(support[mushIndex++%support.length]):$("bubble").hidden=true};$("closeBubble").onclick=()=>$("bubble").hidden=true;$("nextBubble").onclick=()=>showMush(support[mushIndex++%support.length]);
+$("backup").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=element("a");a.href=u;a.download="my-ration-backup-"+today()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+$("restore").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let restored=normalizeData(JSON.parse(await f.text()));if(confirm("Заменить текущий дневник данными из этой копии?")){data=restored;storageBlocked=false;$("storageNotice").hidden=true;save("Дневник восстановлен")}}catch(err){alert("Не удалось восстановить: файл не похож на корректную резервную копию.")}finally{e.target.value=""}};
+window.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("foodModal").hidden)hideModal("foodModal");else if(!$("workoutModal").hidden){stopTimer();activeWorkout=null;hideModal("workoutModal")}else $("bubble").hidden=true}});
+renderAll();setInterval(checkReminders,30000);document.addEventListener("visibilitychange",checkReminders);setTimeout(()=>{if(data.prefs.mush&&data.prefs.lastMush!==today()&&$("foodModal").hidden&&$("workoutModal").hidden){data.prefs.lastMush=today();persist();showMush(support[0]);setTimeout(()=>{if($("bubbleText").textContent===support[0])$("bubble").hidden=true},8000)}checkReminders()},1800);
 </script>
 </body>
 </html>
-
-<script>
-(() => {
-const products = [
-["Картофельное пюре",110,2,4,16.5,"пюре"],
-["Картофель варёный",82,2,0.4,17.5],
-["Картофель жареный",192,2.8,9.5,24],
-["Картофель фри",312,3.4,15,41],
-["Гречка варёная",110,4.2,1.1,21],
-["Рис варёный",130,2.7,0.3,28],
-["Макароны варёные",158,5.8,0.9,30.9],
-["Овсяная каша на воде",71,2.5,1.5,12],
-["Овсяная каша на молоке",102,3.2,3.8,14],
-["Куриная грудка готовая",165,31,3.6,0],
-["Куриное бедро готовое",209,26,11,0],
-["Говядина готовая",250,26,15,0],
-["Свинина готовая",242,27,14,0],
-["Котлета куриная",190,16,11,7],
-["Яйцо варёное",155,13,11,1.1],
-["Яичница",196,14,15,1],
-["Омлет",154,10,12,2],
-["Пельмени варёные",250,12,12,23],
-["Борщ",50,2.5,2,5.5],
-["Куриный суп",45,3,2,4],
-["Плов",190,7,8,23],
-["Салат Цезарь",180,10,12,8],
-["Салат Оливье",198,5,16,8],
-["Огурец",15,0.7,0.1,3],
-["Помидор",18,0.9,0.2,3.9,"томат"],
-["Морковь",41,0.9,0.2,9.6],
-["Капуста",25,1.3,0.1,5.8],
-["Яблоко",52,0.3,0.2,14],
-["Банан",89,1.1,0.3,23],
-["Апельсин",47,0.9,0.1,12],
-["Груша",57,0.4,0.1,15],
-["Авокадо",160,2,14.7,8.5],
-["Виноград",69,0.7,0.2,18],
-["Киви",61,1.1,0.5,15],
-["Хлеб белый",265,9,3.2,49],
-["Хлеб ржаной",259,8.5,3.3,48],
-["Лаваш",275,9,1.2,56],
-["Молоко 2.5%",52,3,2.5,4.7],
-["Кефир 2.5%",53,3,2.5,4],
-["Творог 5%",121,17,5,1.8],
-["Сметана 20%",206,2.5,20,3.4],
-["Сыр твёрдый",350,25,27,2],
-["Масло сливочное",748,0.5,82,0.8],
-["Масло растительное",884,0,100,0],
-["Майонез",680,1,75,1],
-["Кетчуп",112,1.3,0.2,26],
-["Сахар",400,0,0,100],
-["Мёд",304,0.3,0,82],
-["Шоколад молочный",535,7.7,30,59],
-["Шоколад тёмный",598,7.8,43,46],
-["Мороженое",207,3.5,11,24],
-["Печенье",450,6,19,64],
-["Круассан",406,8,21,46],
-["Пицца",266,11,10,33],
-["Бургер",295,15,14,28],
-["Шаурма",215,11,10,20],
-["Сосиски",260,12,23,2],
-["Колбаса варёная",250,12,22,2],
-["Тунец в собственном соку",116,26,1,0],
-["Лосось готовый",206,22,12,0],
-["Креветки варёные",99,24,0.3,0.2],
-["Чай без сахара",0,0,0,0],
-["Кофе без сахара",2,0.1,0,0],
-["Капучино без сахара",45,2.5,2,4],
-["Латте без сахара",55,3,2.5,5],
-["Кола",42,0,0,10.6],
-["Апельсиновый сок",45,0.7,0.2,10.4],
-["Миндаль",579,21,50,22],
-["Грецкий орех",654,15,65,14],
-["Арахис",567,26,49,16]
-];
-
-const food = document.getElementById("food");
-const grams = document.getElementById("grams");
-const fields = ["kcal","protein","fat","carbs"]
-.map(id => document.getElementById(id));
-
-const normalize = s => s.toLowerCase()
-.replace(/ё/g,"е").trim();
-
-const results = document.createElement("div");
-food.after(results);
-
-const status = document.createElement("small");
-results.after(status);
-
-const preview = document.createElement("p");
-grams.parentElement.after(preview);
-
-food.placeholder = "Найти продукт или блюдо";
-
-function calculate(){
-const weight = Number(grams.value);
-if(!weight || !fields[0].value){
-preview.textContent = "";
-return;
-}
-const v = fields.map(f =>
-Math.round(Number(f.value)*weight/10)/10);
-preview.textContent =
-"Порция: "+v[0]+" ккал | Б: "+v[1]+
-" г | Ж: "+v[2]+" г | У: "+v[3]+" г";
-}
-
-function choose(p){
-food.value = p[0];
-fields.forEach((f,i)=>f.value=p[i+1]);
-results.replaceChildren();
-status.textContent =
-"КБЖУ заполнены автоматически. Значения примерные.";
-calculate();
-}
-
-function search(){
-results.replaceChildren();
-status.textContent = "";
-const q = normalize(food.value);
-if(!q)return;
-
-const matches = products.filter(p =>
-normalize(p[0]).includes(q) ||
-normalize(p[5] || "").includes(q));
-
-const exact = matches.find(p =>
-normalize(p[0])===q ||
-normalize(p[5] || "")===q);
-
-if(exact){
-choose(exact);
-return;
-}
-
-if(!matches.length){
-status.textContent =
-"Блюдо не найдено. Введи КБЖУ вручную.";
-return;
-}
-
-matches.slice(0,8).forEach(p=>{
-const b = document.createElement("button");
-b.type = "button";
-b.className = "secondary";
-b.textContent = p[0]+" · "+p[1]+" ккал / 100 г";
-b.onclick = ()=>choose(p);
-results.append(b);
-});
-}
-
-food.addEventListener("input",()=>{
-fields.forEach(f=>f.value="");
-calculate();
-search();
-});
-
-grams.addEventListener("input",calculate);
-fields.forEach(f=>
-f.addEventListener("input",calculate));
-
-document.getElementById("foodForm")
-.addEventListener("submit",()=>{
-results.replaceChildren();
-status.textContent="";
-preview.textContent="";
-});
-
-})();
-</script>

@@ -350,3 +350,174 @@ render();
 </script>
 </body>
 </html>
+
+<script>
+(() => {
+const products = [
+["Картофельное пюре",110,2,4,16.5,"пюре"],
+["Картофель варёный",82,2,0.4,17.5],
+["Картофель жареный",192,2.8,9.5,24],
+["Картофель фри",312,3.4,15,41],
+["Гречка варёная",110,4.2,1.1,21],
+["Рис варёный",130,2.7,0.3,28],
+["Макароны варёные",158,5.8,0.9,30.9],
+["Овсяная каша на воде",71,2.5,1.5,12],
+["Овсяная каша на молоке",102,3.2,3.8,14],
+["Куриная грудка готовая",165,31,3.6,0],
+["Куриное бедро готовое",209,26,11,0],
+["Говядина готовая",250,26,15,0],
+["Свинина готовая",242,27,14,0],
+["Котлета куриная",190,16,11,7],
+["Яйцо варёное",155,13,11,1.1],
+["Яичница",196,14,15,1],
+["Омлет",154,10,12,2],
+["Пельмени варёные",250,12,12,23],
+["Борщ",50,2.5,2,5.5],
+["Куриный суп",45,3,2,4],
+["Плов",190,7,8,23],
+["Салат Цезарь",180,10,12,8],
+["Салат Оливье",198,5,16,8],
+["Огурец",15,0.7,0.1,3],
+["Помидор",18,0.9,0.2,3.9,"томат"],
+["Морковь",41,0.9,0.2,9.6],
+["Капуста",25,1.3,0.1,5.8],
+["Яблоко",52,0.3,0.2,14],
+["Банан",89,1.1,0.3,23],
+["Апельсин",47,0.9,0.1,12],
+["Груша",57,0.4,0.1,15],
+["Авокадо",160,2,14.7,8.5],
+["Виноград",69,0.7,0.2,18],
+["Киви",61,1.1,0.5,15],
+["Хлеб белый",265,9,3.2,49],
+["Хлеб ржаной",259,8.5,3.3,48],
+["Лаваш",275,9,1.2,56],
+["Молоко 2.5%",52,3,2.5,4.7],
+["Кефир 2.5%",53,3,2.5,4],
+["Творог 5%",121,17,5,1.8],
+["Сметана 20%",206,2.5,20,3.4],
+["Сыр твёрдый",350,25,27,2],
+["Масло сливочное",748,0.5,82,0.8],
+["Масло растительное",884,0,100,0],
+["Майонез",680,1,75,1],
+["Кетчуп",112,1.3,0.2,26],
+["Сахар",400,0,0,100],
+["Мёд",304,0.3,0,82],
+["Шоколад молочный",535,7.7,30,59],
+["Шоколад тёмный",598,7.8,43,46],
+["Мороженое",207,3.5,11,24],
+["Печенье",450,6,19,64],
+["Круассан",406,8,21,46],
+["Пицца",266,11,10,33],
+["Бургер",295,15,14,28],
+["Шаурма",215,11,10,20],
+["Сосиски",260,12,23,2],
+["Колбаса варёная",250,12,22,2],
+["Тунец в собственном соку",116,26,1,0],
+["Лосось готовый",206,22,12,0],
+["Креветки варёные",99,24,0.3,0.2],
+["Чай без сахара",0,0,0,0],
+["Кофе без сахара",2,0.1,0,0],
+["Капучино без сахара",45,2.5,2,4],
+["Латте без сахара",55,3,2.5,5],
+["Кола",42,0,0,10.6],
+["Апельсиновый сок",45,0.7,0.2,10.4],
+["Миндаль",579,21,50,22],
+["Грецкий орех",654,15,65,14],
+["Арахис",567,26,49,16]
+];
+
+const food = document.getElementById("food");
+const grams = document.getElementById("grams");
+const fields = ["kcal","protein","fat","carbs"]
+.map(id => document.getElementById(id));
+
+const normalize = s => s.toLowerCase()
+.replace(/ё/g,"е").trim();
+
+const results = document.createElement("div");
+food.after(results);
+
+const status = document.createElement("small");
+results.after(status);
+
+const preview = document.createElement("p");
+grams.parentElement.after(preview);
+
+food.placeholder = "Найти продукт или блюдо";
+
+function calculate(){
+const weight = Number(grams.value);
+if(!weight || !fields[0].value){
+preview.textContent = "";
+return;
+}
+const v = fields.map(f =>
+Math.round(Number(f.value)*weight/10)/10);
+preview.textContent =
+"Порция: "+v[0]+" ккал | Б: "+v[1]+
+" г | Ж: "+v[2]+" г | У: "+v[3]+" г";
+}
+
+function choose(p){
+food.value = p[0];
+fields.forEach((f,i)=>f.value=p[i+1]);
+results.replaceChildren();
+status.textContent =
+"КБЖУ заполнены автоматически. Значения примерные.";
+calculate();
+}
+
+function search(){
+results.replaceChildren();
+status.textContent = "";
+const q = normalize(food.value);
+if(!q)return;
+
+const matches = products.filter(p =>
+normalize(p[0]).includes(q) ||
+normalize(p[5] || "").includes(q));
+
+const exact = matches.find(p =>
+normalize(p[0])===q ||
+normalize(p[5] || "")===q);
+
+if(exact){
+choose(exact);
+return;
+}
+
+if(!matches.length){
+status.textContent =
+"Блюдо не найдено. Введи КБЖУ вручную.";
+return;
+}
+
+matches.slice(0,8).forEach(p=>{
+const b = document.createElement("button");
+b.type = "button";
+b.className = "secondary";
+b.textContent = p[0]+" · "+p[1]+" ккал / 100 г";
+b.onclick = ()=>choose(p);
+results.append(b);
+});
+}
+
+food.addEventListener("input",()=>{
+fields.forEach(f=>f.value="");
+calculate();
+search();
+});
+
+grams.addEventListener("input",calculate);
+fields.forEach(f=>
+f.addEventListener("input",calculate));
+
+document.getElementById("foodForm")
+.addEventListener("submit",()=>{
+results.replaceChildren();
+status.textContent="";
+preview.textContent="";
+});
+
+})();
+</script>
